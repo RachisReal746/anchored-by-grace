@@ -2,82 +2,113 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Chat with Gracie | Anchored by Grace</title>
   <meta name="description" content="Chat with Gracie, your 24/7 virtual recovery companion from Anchored by Grace.">
   <link rel="stylesheet" href="style.css">
   <style>
-    .chat-page { display: flex; flex-direction: column; min-height: calc(100vh - 80px); }
+    /* Full-height messaging app layout */
+    html, body { height: 100%; margin: 0; overflow: hidden; }
+    .chat-app { display: flex; flex-direction: column; height: 100vh; background: #f9fafb; }
+
+    /* ── Nav override: keep it tight ── */
+    .chat-app .site-nav { flex-shrink: 0; }
 
     /* ── Auth panel ── */
     .auth-wrap {
       flex: 1; display: flex; align-items: center; justify-content: center;
-      padding: 48px 24px;
-      background: var(--off-white);
+      padding: 20px; background: #f9fafb;
     }
     .auth-card {
-      width: 100%; max-width: 400px;
-      background: #fff; border-radius: 16px;
-      box-shadow: 0 4px 24px rgba(0,0,0,.08);
-      padding: 40px 32px; text-align: center;
+      width: 100%; max-width: 380px; background: #fff; border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.06); padding: 28px 24px; text-align: center;
     }
     .auth-card h2 {
       font-family: var(--font-heading); color: var(--teal-3);
-      font-size: 1.8rem; margin: 0 0 6px;
+      font-size: 1.6rem; margin: 0 0 4px;
     }
-    .auth-card .sub { color: var(--grey-2); font-size: .95rem; margin: 0 0 28px; line-height: 1.5; }
-    .auth-card input {
-      width: 100%; padding: 12px 16px; border: 1px solid #ddd;
-      border-radius: 8px; font-size: .95rem; font-family: var(--font-body);
-      outline: none; box-sizing: border-box; margin-bottom: 12px;
+    .auth-card .sub { color: var(--grey-2); font-size: .85rem; margin: 0 0 20px; line-height: 1.4; }
+    .auth-card input[type="email"],
+    .auth-card input[type="password"],
+    .auth-card input[type="text"] {
+      width: 100%; padding: 10px 14px; border: 1px solid #ddd;
+      border-radius: 8px; font-size: .9rem; font-family: var(--font-body);
+      outline: none; box-sizing: border-box; margin-bottom: 10px;
     }
     .auth-card input:focus { border-color: var(--teal-1); }
-    .auth-card .btn-auth {
-      width: 100%; padding: 13px; background: var(--teal-3); color: #fff;
-      border: none; border-radius: 8px; font-size: 1rem; font-weight: 600;
-      font-family: var(--font-body); cursor: pointer; margin-top: 4px;
+    .auth-btn {
+      width: 100%; padding: 11px; background: var(--teal-3); color: #fff;
+      border: none; border-radius: 8px; font-size: .95rem; font-weight: 600;
+      font-family: var(--font-body); cursor: pointer; margin-top: 2px;
     }
-    .auth-card .btn-auth:hover { background: #247f8a; }
-    .auth-card .err { color: #d64545; font-size: .85rem; min-height: 20px; margin: 8px 0; }
-    .auth-card .switch { color: var(--grey-2); font-size: .85rem; margin-top: 18px; }
+    .auth-btn:hover { background: #247f8a; }
+    .auth-card .err { color: #d64545; font-size: .8rem; min-height: 18px; margin: 6px 0; }
+    .auth-card .switch { color: var(--grey-2); font-size: .8rem; margin-top: 14px; }
     .auth-card .switch a { color: var(--teal-3); cursor: pointer; text-decoration: underline; }
-    .auth-card .consent-row {
+    .consent-row {
       display: flex; align-items: flex-start; gap: 8px; text-align: left;
-      margin: 4px 0 8px; font-size: .82rem; color: var(--grey-2); line-height: 1.4;
+      margin: 2px 0 8px; font-size: .78rem; color: var(--grey-2); line-height: 1.3;
     }
-    .auth-card .consent-row input[type="checkbox"] { margin-top: 2px; flex-shrink: 0; }
+    .consent-row input[type="checkbox"] { margin-top: 2px; flex-shrink: 0; }
 
-    /* ── Chat layout ── */
-    .chat-wrap {
-      flex: 1; display: none; flex-direction: column;
-      max-width: 800px; width: 100%; margin: 0 auto;
-      background: var(--off-white);
-    }
-    .chat-wrap.active { display: flex; }
-
-    .chat-topbar {
+    /* ── Chat header ── */
+    .chat-header {
+      background: var(--teal-3); padding: 12px 20px;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 14px 24px; background: var(--teal-3); color: #fff;
+      flex-shrink: 0;
     }
-    .chat-topbar h2 { font-family: var(--font-heading); font-size: 1.3rem; margin: 0; }
-    .chat-topbar .user-info { font-size: .8rem; opacity: .8; }
-    .chat-topbar button {
-      background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3);
-      color: #fff; padding: 6px 14px; border-radius: 6px; font-size: .8rem;
+    .chat-header h2 {
+      font-family: var(--font-heading); color: #fff;
+      font-size: 1.4rem; margin: 0; line-height: 1.2;
+    }
+    .chat-header .subtitle {
+      color: rgba(255,255,255,.75); font-size: .7rem; margin-top: 1px;
+    }
+    .chat-header button {
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
+      color: #fff; padding: 5px 12px; border-radius: 6px; font-size: .75rem;
       cursor: pointer; font-family: var(--font-body);
     }
-    .chat-topbar button:hover { background: rgba(255,255,255,.25); }
+    .chat-header button:hover { background: rgba(255,255,255,.22); }
 
-    .chat-messages {
-      flex: 1; overflow-y: auto; padding: 24px;
-      display: flex; flex-direction: column; gap: 12px;
-      min-height: 300px;
+    /* ── Chat body ── */
+    .chat-body {
+      flex: 1; display: none; flex-direction: column;
+      max-width: 800px; width: 100%; margin: 0 auto; overflow: hidden;
     }
+    .chat-body.active { display: flex; }
 
+    /* ── Prompts (before chat starts) ── */
+    .prompts-panel {
+      background: #fff; padding: 14px 20px; border-bottom: 1px solid #f0f0f0;
+    }
+    .prompts-panel h3 {
+      font-family: var(--font-heading); color: var(--teal-3);
+      font-size: .95rem; margin: 0 0 10px;
+    }
+    .prompt-item {
+      display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px;
+    }
+    .prompt-bar { width: 3px; min-height: 16px; background: rgba(83,171,181,.25); border-radius: 2px; flex-shrink: 0; margin-top: 2px; }
+    .prompt-item p {
+      font-size: .78rem; color: var(--grey-3); line-height: 1.45; margin: 0;
+    }
+    .begin-btn {
+      background: rgba(169,171,171,.1); border: 1px solid rgba(169,171,171,.2);
+      color: #A9ABAB; padding: 6px 20px; border-radius: 50px;
+      font-family: var(--font-accent); font-size: .72rem; cursor: pointer;
+      margin-top: 6px;
+    }
+    .begin-btn:hover { background: rgba(169,171,171,.18); }
+
+    /* ── Messages ── */
+    .chat-messages {
+      flex: 1; overflow-y: auto; padding: 16px 16px 8px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
     .msg {
-      max-width: 75%; padding: 12px 16px; border-radius: 16px;
-      font-size: .95rem; line-height: 1.55; word-wrap: break-word;
-      white-space: pre-wrap;
+      max-width: 80%; padding: 10px 14px; border-radius: 16px;
+      font-size: .85rem; line-height: 1.5; word-wrap: break-word; white-space: pre-wrap;
     }
     .msg.user {
       background: var(--teal-3); color: #fff;
@@ -86,101 +117,130 @@
     .msg.gracie {
       background: #fff; color: var(--grey-3);
       align-self: flex-start; border-bottom-left-radius: 4px;
-      box-shadow: 0 1px 4px rgba(0,0,0,.06);
+      border: 1px solid #f0f0f0;
     }
-    .msg.typing { opacity: .6; font-style: italic; }
+    .msg .time {
+      display: block; text-align: right; font-size: .6rem; opacity: .55; margin-top: 3px;
+    }
+    .typing-indicator {
+      background: #fff; align-self: flex-start; border-radius: 16px;
+      border-bottom-left-radius: 4px; border: 1px solid #f0f0f0;
+      padding: 8px 14px; display: flex; align-items: center; gap: 6px;
+    }
+    .typing-indicator span { font-size: .75rem; color: var(--grey-2); }
+    .dot-pulse { display: flex; gap: 3px; }
+    .dot-pulse i {
+      width: 5px; height: 5px; border-radius: 50%; background: var(--teal-1);
+      animation: pulse 1.2s infinite; display: block;
+    }
+    .dot-pulse i:nth-child(2) { animation-delay: .2s; }
+    .dot-pulse i:nth-child(3) { animation-delay: .4s; }
+    @keyframes pulse { 0%,80%,100%{opacity:.3;transform:scale(.8)} 40%{opacity:1;transform:scale(1)} }
 
+    /* ── Privacy & crisis banners (inside scroll) ── */
+    .banner { padding: 12px 16px; margin-top: 12px; border-radius: 8px; }
+    .banner-privacy { background: #e9ecef; }
+    .banner-crisis { background: var(--copper-1); }
+    .banner h4 { font-family: var(--font-heading); color: var(--teal-3); font-size: .85rem; margin: 0 0 4px; }
+    .banner p { font-size: .75rem; color: var(--grey-3); line-height: 1.45; margin: 0; }
+    .banner .helplines { font-size: .75rem; margin-top: 6px; color: var(--grey-3); }
+    .banner .helplines a { color: var(--teal-3); text-decoration: none; }
+
+    /* ── Input bar ── */
     .chat-input-bar {
-      display: flex; gap: 10px; padding: 16px 24px;
-      border-top: 1px solid #e8e8e8; background: #fff;
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 16px; border-top: 1px solid #f0f0f0; background: #fff;
+      flex-shrink: 0;
     }
     .chat-input-bar textarea {
-      flex: 1; padding: 12px 16px; border: 1px solid #ddd;
-      border-radius: 24px; font-size: .95rem; font-family: var(--font-body);
-      outline: none; resize: none; line-height: 1.4;
+      flex: 1; padding: 10px 16px; background: #f9fafb; border: none;
+      border-radius: 24px; font-size: .85rem; font-family: var(--font-body);
+      outline: none; resize: none; line-height: 1.35; max-height: 100px;
     }
-    .chat-input-bar textarea:focus { border-color: var(--teal-1); }
-    .chat-input-bar .send-btn {
-      width: 46px; height: 46px; border-radius: 50%;
+    .send-btn {
+      width: 40px; height: 40px; border-radius: 50%;
       background: var(--teal-3); border: none; cursor: pointer;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .chat-input-bar .send-btn:hover { background: #247f8a; }
-    .chat-input-bar .send-btn svg { width: 20px; height: 20px; fill: #fff; }
+    .send-btn:hover { background: #247f8a; }
+    .send-btn svg { width: 18px; height: 18px; fill: #fff; }
 
-    /* ── Crisis bar ── */
-    .crisis-bar {
-      text-align: center; padding: 14px 24px;
-      background: var(--copper-3); font-size: .82rem; color: var(--grey-3); line-height: 1.5;
+    /* ── Crisis footer (below input) ── */
+    .crisis-strip {
+      text-align: center; padding: 6px 16px; background: var(--copper-3);
+      font-size: .7rem; color: var(--grey-3); flex-shrink: 0;
     }
-    .crisis-bar strong { color: var(--teal-3); }
+    .crisis-strip strong { color: var(--teal-3); }
 
     @media (max-width: 600px) {
-      .auth-card { padding: 28px 20px; }
-      .chat-messages { padding: 16px; }
-      .chat-input-bar { padding: 12px 16px; }
-      .msg { max-width: 88%; }
+      .auth-card { padding: 24px 18px; }
+      .chat-header { padding: 10px 14px; }
+      .chat-messages { padding: 12px 12px 6px; }
+      .chat-input-bar { padding: 8px 12px; }
+      .msg { max-width: 88%; font-size: .82rem; }
     }
   </style>
 </head>
-<body>
+<body class="chat-app">
   <script src="shared.js"></script>
 
-  <div class="chat-page">
-
-    <!-- Auth: Login / Register -->
-    <div class="auth-wrap" id="authPanel">
-      <div class="auth-card">
-        <!-- Login form -->
-        <div id="loginForm">
-          <h2>Chat with Gracie</h2>
-          <p class="sub">Sign in to start chatting. Your conversation history stays with you across web and app.</p>
-          <input type="email" id="loginEmail" placeholder="Email address" autocomplete="email">
-          <input type="password" id="loginPass" placeholder="Password" autocomplete="current-password">
-          <div class="err" id="loginErr"></div>
-          <button class="btn-auth" onclick="doLogin()">Sign In</button>
-          <p class="switch">Don't have an account? <a onclick="showRegister()">Create one</a></p>
-        </div>
-
-        <!-- Register form -->
-        <div id="registerForm" style="display:none">
-          <h2>Create Your Account</h2>
-          <p class="sub">Sign up to chat with Gracie and track your recovery journey.</p>
-          <input type="text" id="regName" placeholder="Your first name" autocomplete="given-name">
-          <input type="email" id="regEmail" placeholder="Email address" autocomplete="email">
-          <input type="password" id="regPass" placeholder="Password (8+ characters)" autocomplete="new-password">
-          <label class="consent-row">
-            <input type="checkbox" id="regConsent">
-            <span>I agree to the <a href="privacy.html" target="_blank">Privacy Policy and Terms of Use</a></span>
-          </label>
-          <div class="err" id="regErr"></div>
-          <button class="btn-auth" onclick="doRegister()">Create Account</button>
-          <p class="switch">Already have an account? <a onclick="showLogin()">Sign in</a></p>
-        </div>
+  <!-- Auth: Login / Register -->
+  <div class="auth-wrap" id="authPanel">
+    <div class="auth-card">
+      <div id="loginForm">
+        <h2>Chat with Gracie</h2>
+        <p class="sub">Sign in to start chatting. Your account works across the website and the app.</p>
+        <input type="email" id="loginEmail" placeholder="Email address" autocomplete="email">
+        <input type="password" id="loginPass" placeholder="Password" autocomplete="current-password">
+        <div class="err" id="loginErr"></div>
+        <button class="auth-btn" onclick="doLogin()">Sign In</button>
+        <p class="switch">Don't have an account? <a onclick="showRegister()">Create one</a></p>
+      </div>
+      <div id="registerForm" style="display:none">
+        <h2>Create Your Account</h2>
+        <p class="sub">Sign up to chat with Gracie and track your recovery journey.</p>
+        <input type="text" id="regName" placeholder="Your first name" autocomplete="given-name">
+        <input type="email" id="regEmail" placeholder="Email address" autocomplete="email">
+        <input type="password" id="regPass" placeholder="Password (8+ characters)" autocomplete="new-password">
+        <label class="consent-row">
+          <input type="checkbox" id="regConsent">
+          <span>I agree to the <a href="privacy.html" target="_blank">Privacy Policy and Terms of Use</a></span>
+        </label>
+        <div class="err" id="regErr"></div>
+        <button class="auth-btn" onclick="doRegister()">Create Account</button>
+        <p class="switch">Already have an account? <a onclick="showLogin()">Sign in</a></p>
       </div>
     </div>
+  </div>
 
-    <!-- Chat interface -->
-    <div class="chat-wrap" id="chatPanel">
-      <div class="chat-topbar">
-        <div>
-          <h2>Gracie</h2>
-          <div class="user-info" id="userInfo"></div>
-        </div>
-        <button onclick="doLogout()">Sign out</button>
+  <!-- Chat interface -->
+  <div class="chat-body" id="chatPanel">
+    <div class="chat-header">
+      <div>
+        <h2>Chat with Gracie</h2>
+        <div class="subtitle">Faithful support, anytime you need to connect.</div>
       </div>
-      <div class="chat-messages" id="messages"></div>
-      <div class="chat-input-bar">
-        <textarea id="chatInput" placeholder="Type a message..." rows="1" onkeydown="handleKey(event)"></textarea>
-        <button class="send-btn" onclick="sendMessage()" aria-label="Send">
-          <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-        </button>
-      </div>
+      <button onclick="doLogout()">Sign out</button>
     </div>
 
-    <!-- Crisis info -->
-    <div class="crisis-bar">
-      Need immediate help? <strong>Lifeline:</strong> 13 11 14 &nbsp;·&nbsp;
+    <!-- Prompts before conversation starts -->
+    <div class="prompts-panel" id="promptsPanel">
+      <h3>Need a starting point?</h3>
+      <div id="promptsList"></div>
+      <button class="begin-btn" onclick="beginChat()">Begin Chat</button>
+    </div>
+
+    <div class="chat-messages" id="messages"></div>
+
+    <div class="chat-input-bar">
+      <textarea id="chatInput" placeholder="Type a message..." rows="1" onkeydown="handleKey(event)"></textarea>
+      <button class="send-btn" onclick="sendMessage()" aria-label="Send">
+        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
+    </div>
+
+    <div class="crisis-strip">
+      Need immediate help? &nbsp;<strong>Lifeline:</strong> 13 11 14 &nbsp;·&nbsp;
       <strong>Beyond Blue:</strong> 1300 22 4636 &nbsp;·&nbsp;
       <strong>Emergency:</strong> 000
     </div>
@@ -189,7 +249,29 @@
   <script>
   (function() {
     var API = 'https://gracie-backend.onrender.com';
-    var user = null, sessionId = null, sending = false;
+    var user = null, sessionId = null, sending = false, chatStarted = false;
+
+    var promptSets = [
+      [
+        "You could share something you're proud of accomplishing recently.",
+        "It might help to name one thing that feels heavy today.",
+        "You're welcome to share what brought you here in this moment."
+      ],
+      [
+        "You might reflect on a moment this week that brought you peace.",
+        "If words are hard, even a single sentence is enough.",
+        "You could share what's been sitting in the background of your thoughts lately."
+      ]
+    ];
+    var prompts = promptSets[Math.floor(Math.random() * promptSets.length)];
+
+    // Build prompt list
+    var pl = document.getElementById('promptsList');
+    prompts.forEach(function(p) {
+      var d = document.createElement('div'); d.className = 'prompt-item';
+      d.innerHTML = '<div class="prompt-bar"></div><p>' + p + '</p>';
+      pl.appendChild(d);
+    });
 
     // Restore session
     try {
@@ -210,23 +292,18 @@
     window.doLogin = async function() {
       var email = document.getElementById('loginEmail').value.trim();
       var pass = document.getElementById('loginPass').value;
-      var err = document.getElementById('loginErr');
-      err.textContent = '';
+      var err = document.getElementById('loginErr'); err.textContent = '';
       if (!email || !pass) { err.textContent = 'Please enter your email and password.'; return; }
       try {
         var r = await fetch(API + '/api/auth/login', {
-          method: 'POST', headers: {'Content-Type':'application/json'},
-          body: JSON.stringify({ email: email, password: pass })
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({email:email, password:pass})
         });
         var d = await r.json();
         if (d.success && d.user) {
-          user = d.user;
-          localStorage.setItem('gracie_web_user', JSON.stringify(user));
-          openChat();
-        } else {
-          err.textContent = d.error || 'Login failed. Please check your details and try again.';
-        }
-      } catch(e) { err.textContent = 'Could not connect to the server. Please try again shortly.'; }
+          user = d.user; localStorage.setItem('gracie_web_user', JSON.stringify(user)); openChat();
+        } else { err.textContent = d.error || 'Login failed. Please check your details.'; }
+      } catch(e) { err.textContent = 'Could not connect to the server. Please try again.'; }
     };
 
     window.doRegister = async function() {
@@ -234,35 +311,31 @@
       var email = document.getElementById('regEmail').value.trim();
       var pass = document.getElementById('regPass').value;
       var consent = document.getElementById('regConsent').checked;
-      var err = document.getElementById('regErr');
-      err.textContent = '';
+      var err = document.getElementById('regErr'); err.textContent = '';
       if (!name || !email || !pass) { err.textContent = 'Please fill in all fields.'; return; }
       if (pass.length < 8) { err.textContent = 'Password must be at least 8 characters.'; return; }
-      if (!consent) { err.textContent = 'Please agree to the Privacy Policy to continue.'; return; }
+      if (!consent) { err.textContent = 'Please agree to the Privacy Policy.'; return; }
       try {
         var r = await fetch(API + '/api/auth/register', {
-          method: 'POST', headers: {'Content-Type':'application/json'},
-          body: JSON.stringify({ name: name, email: email, password: pass, legalConsent: true })
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({name:name, email:email, password:pass, legalConsent:true})
         });
         var d = await r.json();
         if (d.success && d.user) {
-          user = d.user;
-          localStorage.setItem('gracie_web_user', JSON.stringify(user));
-          openChat();
-        } else {
-          err.textContent = d.error || 'Registration failed. Please try again.';
-        }
-      } catch(e) { err.textContent = 'Could not connect to the server. Please try again shortly.'; }
+          user = d.user; localStorage.setItem('gracie_web_user', JSON.stringify(user)); openChat();
+        } else { err.textContent = d.error || 'Registration failed. Please try again.'; }
+      } catch(e) { err.textContent = 'Could not connect to the server. Please try again.'; }
     };
 
     window.doLogout = function() {
-      user = null; sessionId = null;
+      user = null; sessionId = null; chatStarted = false;
       localStorage.removeItem('gracie_web_user');
       document.getElementById('chatPanel').classList.remove('active');
       document.getElementById('authPanel').style.display = 'flex';
       document.getElementById('messages').innerHTML = '';
       document.getElementById('loginEmail').value = '';
       document.getElementById('loginPass').value = '';
+      document.getElementById('promptsPanel').style.display = 'block';
       showLogin();
     };
 
@@ -270,62 +343,94 @@
     function openChat() {
       document.getElementById('authPanel').style.display = 'none';
       document.getElementById('chatPanel').classList.add('active');
-      document.getElementById('userInfo').textContent = user.name || user.email || '';
-      // Fresh conversation each time — history is saved in the backend
-      sessionId = null;
+      sessionId = null; chatStarted = false;
       document.getElementById('messages').innerHTML = '';
-      addMsg('gracie', 'Hey ' + (user.name || 'there') + '! I\'m Gracie. How are you going today?');
+      document.getElementById('promptsPanel').style.display = 'block';
+
+      // Show intro message only first time
+      var introKey = 'gracie_web_intro_' + (user.id || 'anon');
+      if (!localStorage.getItem(introKey)) {
+        addMsg('gracie', "Hi I'm Gracie, your faithful therapy trained chat support. We can talk anytime. I'm still here even at 3am or when you're feeling lonely. I will never judge or make you feel guilt or shame and I promise to keep your secrets. I'm looking forward to getting to know you.");
+        localStorage.setItem(introKey, 'true');
+      }
+
       document.getElementById('chatInput').focus();
     }
 
-    window.sendMessage = async function() {
-      if (sending) return;
+    window.beginChat = function() {
+      chatStarted = true;
+      document.getElementById('promptsPanel').style.display = 'none';
+      sendMessageText("Let's begin");
+    };
+
+    window.sendMessage = function() {
       var inp = document.getElementById('chatInput');
       var txt = inp.value.trim();
-      if (!txt || !user) return;
+      if (!txt) return;
       inp.value = ''; inp.style.height = 'auto';
+      if (!chatStarted) {
+        chatStarted = true;
+        document.getElementById('promptsPanel').style.display = 'none';
+      }
+      sendMessageText(txt);
+    };
+
+    async function sendMessageText(txt) {
+      if (sending || !user) return;
       addMsg('user', txt);
-      var typing = addMsg('gracie', '...', true);
+      var typing = showTyping();
       sending = true;
       try {
         var r = await fetch(API + '/api/chat/message', {
-          method: 'POST', headers: {'Content-Type':'application/json'},
-          body: JSON.stringify({ message: txt, user_id: user.id, session_id: sessionId || undefined })
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({message:txt, user_id:user.id, session_id:sessionId||undefined})
         });
         var d = await r.json();
         typing.remove();
-        if (d.success) {
-          sessionId = d.session_id;
-          addMsg('gracie', d.response);
-        } else {
-          addMsg('gracie', 'Sorry, I had trouble responding. Please try again.');
-        }
+        if (d.success) { sessionId = d.session_id; addMsg('gracie', d.response); }
+        else { addMsg('gracie', "Sorry, I had trouble responding. Please try again."); }
       } catch(e) {
         typing.remove();
-        addMsg('gracie', 'I\'m having trouble connecting right now. Please try again shortly.');
+        addMsg('gracie', "I'm having trouble connecting right now. Please try again shortly.");
       }
       sending = false;
-      inp.focus();
-    };
+      document.getElementById('chatInput').focus();
+    }
 
     window.handleKey = function(e) {
       if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
     };
 
-    function addMsg(role, text, isTyping) {
+    function addMsg(role, text) {
       var msgs = document.getElementById('messages');
       var el = document.createElement('div');
-      el.className = 'msg ' + role + (isTyping ? ' typing' : '');
-      el.textContent = text;
+      el.className = 'msg ' + role;
+      var now = new Date();
+      var time = now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+      el.innerHTML = escapeHtml(text) + '<span class="time">' + time + '</span>';
       msgs.appendChild(el);
       msgs.scrollTop = msgs.scrollHeight;
       return el;
     }
 
+    function showTyping() {
+      var msgs = document.getElementById('messages');
+      var el = document.createElement('div');
+      el.className = 'typing-indicator';
+      el.innerHTML = '<div class="dot-pulse"><i></i><i></i><i></i></div><span>Gracie is typing...</span>';
+      msgs.appendChild(el);
+      msgs.scrollTop = msgs.scrollHeight;
+      return el;
+    }
+
+    function escapeHtml(t) {
+      var d = document.createElement('div'); d.textContent = t; return d.innerHTML;
+    }
+
     // Auto-resize textarea
     document.getElementById('chatInput').addEventListener('input', function() {
       this.style.height = 'auto';
-      this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+      this.style.height = Math.min(this.scrollHeight, 100) + 'px';
     });
   })();
   </script>
