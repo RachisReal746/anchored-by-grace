@@ -4,29 +4,64 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tools & Worksheets | Anchored by Grace</title>
-  <meta name="description" content="Free downloadable recovery worksheets, CBT tools, relapse prevention plans, and self-help resources for addiction recovery.">
+  <meta name="description" content="Free printable recovery worksheets — journalling, triggers, CBT and DBT tools, relapse prevention, faith and mindfulness.">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
-    .card-img {
+    .tools-section {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .tools-section + .tools-section {
+      margin-top: 60px;
+      padding-top: 60px;
+      border-top: 2px solid var(--copper-3);
+    }
+    .tools-section img {
       width: 100%;
-      height: 180px;
+      max-height: 280px;
       object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 24px;
+    }
+    .tools-section h2 {
+      font-family: 'Shadows Into Light', cursive;
+      font-size: 1.8rem;
+      color: var(--teal-3);
+      margin-bottom: 8px;
+    }
+    .tools-section .section-desc {
+      color: var(--grey-3);
+      margin-bottom: 20px;
+      font-size: 1.05rem;
+    }
+    .worksheet-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .worksheet-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .worksheet-list li:last-child {
+      border-bottom: none;
+    }
+    .worksheet-list a {
+      color: var(--teal-3);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+    .worksheet-list a:hover {
+      text-decoration: underline;
+    }
+    .worksheet-list .ws-desc {
       display: block;
-    }
-    .card-icon {
-      width: 100%;
-      height: 120px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #E8F4F6 0%, #FCE6CF 100%);
-      font-size: 2.4rem;
-      color: #2D99A6;
-    }
-    @media (max-width: 900px) {
-      .card-img { height: 140px; }
-      .card-icon { height: 100px; }
+      color: var(--grey-3);
+      font-size: 0.92rem;
+      font-weight: 400;
+      margin-top: 2px;
     }
   </style>
 </head>
@@ -38,248 +73,149 @@
     <p>Free, printable recovery tools — view, print, and use as often as you need.</p>
   </section>
 
-  <!-- ═══ Daily Practice & Journalling ═══ -->
-  <section class="section section-light" style="padding-top: 100px;">
-    <div class="section-header">
-      <span class="section-label">Daily Practice</span>
-      <h2 class="section-title">Journalling & Self-Check Tools</h2>
-      <p class="section-subtitle">Build a daily habit of honest reflection. These tools help you check in with yourself and stay grounded.</p>
+  <section class="section section-light" style="padding-top: 80px; padding-bottom: 80px;">
+
+    <!-- ═══ Daily Practice & Journalling ═══ -->
+    <div class="tools-section">
+      <img src="images/tool_journal.jpg" alt="Journalling and daily self-check tools">
+      <h2>Journalling & Self-Check Tools</h2>
+      <p class="section-desc">Build a daily habit of honest reflection. These tools help you check in with yourself and stay grounded.</p>
+      <ul class="worksheet-list">
+        <li>
+          <a href="worksheets/01_Daily_Recovery_Journal.pdf" target="_blank">Daily Recovery Journal</a>
+          <span class="ws-desc">Morning check-in, gratitude prompts, evening reflection, and a daily rating scale.</span>
+        </li>
+        <li>
+          <a href="worksheets/04_Weekly_Mood_Progress_Tracker.pdf" target="_blank">Weekly Mood & Progress Tracker</a>
+          <span class="ws-desc">Track your mood, sleep, exercise, and cravings across the week.</span>
+        </li>
+        <li>
+          <a href="worksheets/14_HALT_Self_Check.pdf" target="_blank">HALT Self-Check</a>
+          <span class="ws-desc">Hungry, Angry, Lonely, Tired — a quick check-in when cravings hit.</span>
+        </li>
+        <li>
+          <a href="worksheets/06_Gratitude_Faith_Reflection.pdf" target="_blank">Gratitude & Faith Reflection</a>
+          <span class="ws-desc">Gratitude, scripture, letting go, and prayer — a space for daily faith practice.</span>
+        </li>
+      </ul>
     </div>
 
-    <div class="cards-grid">
-      <div class="card">
-        <img src="images/tool_journal.jpg" alt="Daily Recovery Journal" class="card-img">
-        <div class="card-body">
-          <h3 class="card-title">Daily Recovery Journal</h3>
-          <p class="card-text">Morning check-in, gratitude prompts, evening reflection, and a daily rating scale.</p>
-          <a href="worksheets/01_Daily_Recovery_Journal.pdf" class="card-link"target="_blank">View PDF →</a>
-        </div>
-      </div>
-      <div class="card">
-        <img src="images/tool_mood.jpg" alt="Weekly Mood & Progress Tracker" class="card-img">
-        <div class="card-body">
-          <h3 class="card-title">Weekly Mood & Progress Tracker</h3>
-          <p class="card-text">Track your mood, sleep, exercise, and cravings across the week.</p>
-          <a href="worksheets/04_Weekly_Mood_Progress_Tracker.pdf" class="card-link"target="_blank">View PDF →</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-icon"><i class="fas fa-stop-circle"></i></div>
-        <div class="card-body">
-          <h3 class="card-title">HALT Self-Check</h3>
-          <p class="card-text">Hungry, Angry, Lonely, Tired — a quick check-in when cravings hit.</p>
-          <a href="worksheets/14_HALT_Self_Check.pdf" class="card-link"target="_blank">View PDF →</a>
-        </div>
-      </div>
-      <div class="card">
-        <img src="images/tool_gratitude.jpg" alt="Gratitude & Faith Reflection" class="card-img">
-        <div class="card-body">
-          <h3 class="card-title">Gratitude & Faith Reflection</h3>
-          <p class="card-text">Gratitude, scripture, letting go, and prayer — a space for daily faith practice.</p>
-          <a href="worksheets/06_Gratitude_Faith_Reflection.pdf" class="card-link"target="_blank">View PDF →</a>
-        </div>
-      </div>
+    <!-- ═══ Triggers, Urges & Warning Signs ═══ -->
+    <div class="tools-section">
+      <img src="images/tool_trigger.jpg" alt="Understanding triggers and warning signs">
+      <h2>Triggers, Urges & Warning Signs</h2>
+      <p class="section-desc">Identify what sets you off and build a plan for when it happens.</p>
+      <ul class="worksheet-list">
+        <li>
+          <a href="worksheets/02_Trigger_Identification.pdf" target="_blank">Trigger Identification</a>
+          <span class="ws-desc">Map your personal triggers, build a coping toolkit, and create an emergency action plan.</span>
+        </li>
+        <li>
+          <a href="worksheets/21_Triggers_Warning_Signs_Map.pdf" target="_blank">Triggers & Warning Signs Map</a>
+          <span class="ws-desc">A living document to map environmental, emotional, social, physical, and situational triggers.</span>
+        </li>
+        <li>
+          <a href="worksheets/19_Trigger_Response_Coping_Plan.pdf" target="_blank">Trigger–Response–Coping Plan</a>
+          <span class="ws-desc">Identify triggers and plan healthier responses — before you need them.</span>
+        </li>
+        <li>
+          <a href="worksheets/22_Urge_Surfing.pdf" target="_blank">Urge Surfing</a>
+          <span class="ws-desc">Cravings rise and fall like waves. Learn to ride them out instead of giving in.</span>
+        </li>
+        <li>
+          <a href="worksheets/17_Pros_Cons_of_Use.pdf" target="_blank">Pros & Cons of Use</a>
+          <span class="ws-desc">Put your thoughts on paper to see the truth. Weigh the real costs and benefits.</span>
+        </li>
+      </ul>
     </div>
+
+    <!-- ═══ CBT & DBT Skills ═══ -->
+    <div class="tools-section">
+      <img src="images/tool_mood.jpg" alt="Therapy tools and skills worksheets">
+      <h2>CBT & DBT Skills Worksheets</h2>
+      <p class="section-desc">Therapeutic tools you can use between sessions or on your own.</p>
+      <ul class="worksheet-list">
+        <li>
+          <a href="worksheets/13_Thought_Record_CBT.pdf" target="_blank">Thought Record (CBT)</a>
+          <span class="ws-desc">Capture unhelpful thoughts, examine the evidence, and find a healthier perspective.</span>
+        </li>
+        <li>
+          <a href="worksheets/18_Thought_Record_Step_by_Step.pdf" target="_blank">Thought Record — Step by Step</a>
+          <span class="ws-desc">A guided, numbered walkthrough of the CBT thought record process.</span>
+        </li>
+        <li>
+          <a href="worksheets/20_Substance_Use_Thought_Record.pdf" target="_blank">Substance Use Thought Record</a>
+          <span class="ws-desc">Identify and reframe unhelpful thoughts that trigger urges to use.</span>
+        </li>
+        <li>
+          <a href="worksheets/11_DBT_Emotion_Regulation.pdf" target="_blank">DBT Emotion Regulation</a>
+          <span class="ws-desc">PLEASE skills, Opposite Action, TIPP technique, and Wise Mind reflection.</span>
+        </li>
+        <li>
+          <a href="worksheets/12_Distress_Tolerance_Crisis_Survival.pdf" target="_blank">Distress Tolerance & Crisis Survival</a>
+          <span class="ws-desc">ACCEPTS skills, self-soothing techniques, and radical acceptance for crisis moments.</span>
+        </li>
+        <li>
+          <a href="worksheets/07_Anger_Discussion.pdf" target="_blank">Anger Discussion</a>
+          <span class="ws-desc">20 sentence-completion prompts to explore your relationship with anger.</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- ═══ Recovery & Relapse Prevention ═══ -->
+    <div class="tools-section">
+      <img src="images/tool_relapse.jpg" alt="Recovery planning and relapse prevention">
+      <h2>Recovery & Relapse Prevention</h2>
+      <p class="section-desc">Build your roadmap for recovery and have a plan ready for the tough days.</p>
+      <ul class="worksheet-list">
+        <li>
+          <a href="worksheets/03_Recovery_Goal_Setting.pdf" target="_blank">Recovery Goal Setting</a>
+          <span class="ws-desc">Set weekly, monthly, and 3-month goals. Identify your support system and track your commitment.</span>
+        </li>
+        <li>
+          <a href="worksheets/05_Relapse_Prevention_Plan.pdf" target="_blank">Relapse Prevention Plan</a>
+          <span class="ws-desc">Warning signs, people and places to avoid, a step-by-step crisis plan, and emergency contacts.</span>
+        </li>
+        <li>
+          <a href="worksheets/16_Personalised_Relapse_Prevention.pdf" target="_blank">Personalised Relapse Prevention</a>
+          <span class="ws-desc">A comprehensive plan covering sobriety date, warning signs, high-risk situations, daily and weekly activities.</span>
+        </li>
+        <li>
+          <a href="worksheets/10_Addiction_Impact_Assessment.pdf" target="_blank">Addiction Impact Assessment</a>
+          <span class="ws-desc">Reflect on how addiction has affected your health, relationships, career, finances, and dreams.</span>
+        </li>
+        <li>
+          <a href="worksheets/09_Complex_Trauma_Stabilisation.pdf" target="_blank">Complex Trauma Stabilisation</a>
+          <span class="ws-desc">A daily plan for grounding, nervous system check-ins, coping skills, and safe connections.</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- ═══ Faith & Mindfulness ═══ -->
+    <div class="tools-section">
+      <img src="images/tool_gratitude.jpg" alt="Faith and mindfulness tools">
+      <h2>Faith & Mindfulness</h2>
+      <p class="section-desc">Deepen your connection with yourself and your faith through guided reflection.</p>
+      <ul class="worksheet-list">
+        <li>
+          <a href="worksheets/08_Biblical_Principles_Spiritual_Growth.pdf" target="_blank">Biblical Principles for Recovery</a>
+          <span class="ws-desc">Connect scripture with your recovery — identify verses, apply principles, and compose prayers for guidance.</span>
+        </li>
+        <li>
+          <a href="worksheets/15_Mindfulness_Self_Awareness.pdf" target="_blank">Mindfulness for Self-Awareness</a>
+          <span class="ws-desc">Daily mindfulness practice using WHAT and HOW skills — observe, describe, participate without judgement.</span>
+        </li>
+      </ul>
+    </div>
+
   </section>
 
-  <!-- ═══ Understanding Triggers ═══ -->
-  <section class="section section-white">
-    <div class="section-header">
-      <span class="section-label">Know Your Triggers</span>
-      <h2 class="section-title">Triggers, Urges & Warning Signs</h2>
-      <p class="section-subtitle">Identify what sets you off and build a plan for when it happens.</p>
-    </div>
-
-    <div class="cards-grid">
-      <div class="card">
-        <img src="images/tool_trigger.jpg" alt="Trigger Identification" class="card-img">
-        <div class="card-body">
-          <h3 class="card-title">Trigger Identification</h3>
-          <p class="card-text">Map your personal triggers, build a coping toolkit, and create an emergency action plan.</p>
-          <a href="worksheets/02_Trigger_Identification.pdf" class="card-link"target="_blank">View PDF →</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-icon"><i class="fas fa-map-signs"></i></div>
-        <div class="card-body">
-          <h3 class="card-title">Triggers & Warning Signs Map</h3>
-          <p class="card-text">A living document to map environmental, emotional, social, physical, and situational triggers.</p>
-          <a href="worksheets/21_Triggers_Warning_Signs_Map.pdf" class="card-link"target="_blank">View PDF →</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-icon"><i class="fas fa-exchange-alt"></i></div>
-        <div class="card-body">
-          <h3 class="card-title">Trigger–Response–Coping Plan</h3>
-          <p class="card-text">Identify triggers and plan healthier responses — before you need them.</p>
-          <a href="worksheets/19_Trigger_Response_Coping_Plan.pdf" class="card-link"target="_blank">View PDF →</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-icon"><i class="fas fa-water"></i></div>
-        <div class="card-body">
-          <h3 class="card-title">Urge Surfing</h3>
-          <p class="card-text">Cravings rise and fall like waves. Learn to ride them out instead of giving in.</p>
-          <a href="worksheets/22_Urge_Surfing.pdf" class="card-link"target="_blank">View PDF →</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-icon"><i class="fas fa-balance-scale"></i></div>
-        <div class="card-body">
-          <h3 class="card-title">Pros & Cons of Use</h3>
-          <p class="card-text">Put your thoughts on paper to see the truth. Weigh the real costs and benefits.</p>
-          <a href="worksheets/17_Pros_Cons_of_Use.pdf" class="card-link"target="_blank">View PDF →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ CBT & DBT Skills ═══ -->
-  <section class="section section-light">
-    <div class="section-header">
-      <span class="section-label">Therapy Tools</span>
-      <h2 class="section-title">CBT & DBT Skills Worksheets</h2>
-      <p class="section-subtitle">Evidence-based therapeutic tools you can use between sessions or on your own.</p>
-    </div>
-
-    <div class="cards-grid">
-      <div class="card">
-        <div class="card-icon"><i class="fas fa-brain"></i></div>
-        <div class="card-body">
-          <h3 class="card-title">Thought Record (CBT)</h3>
-          <p class="card-text">Capture unhelpful thoughts, examine the evidence, and find a healthier perspective.</p>
-          <a href="worksheets/13_Thought_Record_CBT.pdf" class="card-link"target="_blank">View PDF →</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-icon"><i class="fas fa-list-ol"></i></div>
-        <div class="card-body">
-          <h3 class="card-title">Thought Record — Step by Step</h3>
-          <p class="card-text">A guided, numbered walkthrough of the CBT thought record process.</p>
-          <a href="worksheets/18_Thought_Record_Step_by_Step.pdf" class="card-link"target="_blank">View PDF →</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-icon"><i class="fas fa-pills"></i></div>
-        <div class="card-body">
-          <h3 class="card-title">Substance Use Thought Record</h3>
-          <p class="card-text">Identify and reframe unhelpful thoughts that trigger urges to use.</p>
-          <a href="worksheets/20_Substance_Use_Thought_Record.pdf" class="card-link"target="_blank">View PDF →</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-icon"><i class="fas fa-heartbeat"></i></div>
-        <div class="card-body">
-          <h3 class="card-title">DBT Emotion Regulation</h3>
-          <p class="card-text">PLEASE skills, Opposite Action, TIPP technique, and Wise Mind reflection for managing overwhelming emotions.</p>
-          <a href="worksheets/11_DBT_Emotion_Regulation.pdf" class="card-link"target="_blank">View PDF →</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
-        <div class="card-body">
-          <h3 class="card-title">Distress Tolerance & Crisis Survival</h3>
-          <p class="card-text">ACCEPTS skills, self-soothing techniques, and radical acceptance for crisis moments.</p>
-          <a href="worksheets/12_Distress_Tolerance_Crisis_Survival.pdf" class="card-link"target="_blank">View PDF →</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-icon"><i class="fas fa-fire-alt"></i></div>
-        <div class="card-body">
-          <h3 class="card-title">Anger Discussion</h3>
-          <p class="card-text">20 sentence-completion prompts to explore your relationship with anger.</p>
-          <a href="worksheets/07_Anger_Discussion.pdf" class="card-link"target="_blank">View PDF →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ Recovery Planning ═══ -->
-  <section class="section section-white">
-    <div class="section-header">
-      <span class="section-label">Planning & Prevention</span>
-      <h2 class="section-title">Recovery & Relapse Prevention</h2>
-      <p class="section-subtitle">Build your roadmap for recovery and have a plan ready for the tough days.</p>
-    </div>
-
-    <div class="cards-grid">
-      <div class="card">
-        <img src="images/tool_goals.jpg" alt="Recovery Goal Setting" class="card-img">
-        <div class="card-body">
-          <h3 class="card-title">Recovery Goal Setting</h3>
-          <p class="card-text">Set weekly, monthly, and 3-month goals. Identify your support system and track your commitment.</p>
-          <a href="worksheets/03_Recovery_Goal_Setting.pdf" class="card-link"target="_blank">View PDF →</a>
-        </div>
-      </div>
-      <div class="card">
-        <img src="images/tool_relapse.jpg" alt="Relapse Prevention Plan" class="card-img">
-        <div class="card-body">
-          <h3 class="card-title">Relapse Prevention Plan</h3>
-          <p class="card-text">Warning signs, people and places to avoid, a step-by-step crisis plan, and emergency contacts.</p>
-          <a href="worksheets/05_Relapse_Prevention_Plan.pdf" class="card-link"target="_blank">View PDF →</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-icon"><i class="fas fa-clipboard-list"></i></div>
-        <div class="card-body">
-          <h3 class="card-title">Personalised Relapse Prevention</h3>
-          <p class="card-text">A comprehensive plan covering sobriety date, warning signs, high-risk situations, daily and weekly activities.</p>
-          <a href="worksheets/16_Personalised_Relapse_Prevention.pdf" class="card-link"target="_blank">View PDF →</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-icon"><i class="fas fa-search"></i></div>
-        <div class="card-body">
-          <h3 class="card-title">Addiction Impact Assessment</h3>
-          <p class="card-text">Reflect on how addiction has affected your health, relationships, career, finances, and dreams.</p>
-          <a href="worksheets/10_Addiction_Impact_Assessment.pdf" class="card-link"target="_blank">View PDF →</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-icon"><i class="fas fa-band-aid"></i></div>
-        <div class="card-body">
-          <h3 class="card-title">Complex Trauma Stabilisation</h3>
-          <p class="card-text">A daily plan for grounding, nervous system check-ins, coping skills, and safe connections.</p>
-          <a href="worksheets/09_Complex_Trauma_Stabilisation.pdf" class="card-link"target="_blank">View PDF →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ Faith & Mindfulness ═══ -->
-  <section class="section section-light">
-    <div class="section-header">
-      <span class="section-label">Faith & Mindfulness</span>
-      <h2 class="section-title">Spiritual Growth & Awareness</h2>
-      <p class="section-subtitle">Deepen your connection with yourself and your faith through guided reflection.</p>
-    </div>
-
-    <div class="cards-grid">
-      <div class="card">
-        <div class="card-icon"><i class="fas fa-bible"></i></div>
-        <div class="card-body">
-          <h3 class="card-title">Biblical Principles for Recovery</h3>
-          <p class="card-text">Connect scripture with your recovery — identify verses, apply principles, and compose prayers for guidance.</p>
-          <a href="worksheets/08_Biblical_Principles_Spiritual_Growth.pdf" class="card-link"target="_blank">View PDF →</a>
-        </div>
-      </div>
-      <div class="card">
-        <img src="images/tool_mindfulness.jpg" alt="Mindfulness for Self-Awareness" class="card-img">
-        <div class="card-body">
-          <h3 class="card-title">Mindfulness for Self-Awareness</h3>
-          <p class="card-text">Daily mindfulness practice using WHAT and HOW skills — observe, describe, participate without judgement.</p>
-          <a href="worksheets/15_Mindfulness_Self_Awareness.pdf" class="card-link"target="_blank">View PDF →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ Gracie App CTA ═══ -->
-  <section class="section section-copper" style="text-align: center;">
-    <h2 class="section-title">More Tools in the Gracie App</h2>
-    <p class="section-subtitle">The Gracie mobile app offers exclusive tools and features to support your recovery on the go.</p>
-    <div style="margin-top: 36px;">
-      <a href="chat.html" class="btn btn-primary">Learn About Gracie</a>
+  <section class="section section-teal" style="text-align: center;">
+    <h2 class="section-title">Need Someone to Talk To?</h2>
+    <p class="section-subtitle">Gracie is available 24/7 for support, guidance, and a listening ear.</p>
+    <div style="margin-top: 36px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+      <a href="chat.html" class="btn btn-copper">Chat with Gracie</a>
+      <a href="info-hub.html" class="btn btn-outline" style="border-color: white; color: white;">Information Hub</a>
     </div>
   </section>
 
