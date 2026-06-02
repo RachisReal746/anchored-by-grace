@@ -108,6 +108,7 @@ nav {
   padding: 80px 80px;
   position: relative;
   overflow: hidden;
+  text-align: center;
 }
 
 .page-hero::after {
