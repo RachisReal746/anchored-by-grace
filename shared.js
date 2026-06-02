@@ -27,39 +27,26 @@ document.addEventListener('DOMContentLoaded', function() {
 
   const footerHTML = `
   <footer>
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <h3>Anchored by Grace</h3>
-        <p>Trauma and addiction recovery via a virtual support hub. Designed to connect, encourage, and embrace all that you are.</p>
-        <div class="footer-social" style="margin-top: 20px;">
-          <a href="https://www.linkedin.com/in/rachaelsheers" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-          <a href="https://www.instagram.com/anch_oredbygrace" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        </div>
-      </div>
-      <div class="footer-col">
-        <h4>Navigation</h4>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="info-hub.html">Information Hub</a></li>
-          <li><a href="chat.html">Chat with Gracie</a></li>
-          <li><a href="tools.html">Tools & Worksheets</a></li>
-          <li><a href="faq.html">FAQ</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Support</h4>
-        <ul>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="resources.html">Resources</a></li>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="mailto:rachael@anchoredbygrace.online">rachael@anchoredbygrace.online</a></li>
-        </ul>
+    <div class="footer-compact">
+      <span class="footer-brand-name">Anchored by Grace</span>
+      <nav class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="info-hub.html">Info Hub</a>
+        <a href="chat.html">Chat with Gracie</a>
+        <a href="tools.html">Tools</a>
+        <a href="services.html">Services</a>
+        <a href="faq.html">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+      <div class="footer-social">
+        <a href="https://www.linkedin.com/in/rachaelsheers" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <a href="https://www.instagram.com/anch_oredbygrace" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 Anchored by Grace. All rights reserved.</span>
-      <span>Built with ❤️ for recovery</span>
+      <span><a href="mailto:rachael@anchoredbygrace.online">rachael@anchoredbygrace.online</a></span>
     </div>
   </footer>`;
 
