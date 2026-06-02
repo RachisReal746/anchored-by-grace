@@ -117,8 +117,15 @@
 
     /* ── Prompts ── */
     .prompts-panel {
-      background: #fff; padding: 12px 20px; border-bottom: 1px solid #f0f0f0;
+      background: #fff; padding: 20px 20px 16px; border-bottom: 1px solid #f0f0f0;
       flex-shrink: 0;
+    }
+    .prompts-panel .panel-title {
+      font-family: var(--font-heading); color: var(--teal-3);
+      font-size: 1.6rem; margin: 0 0 2px;
+    }
+    .prompts-panel .panel-subtitle {
+      font-size: .78rem; color: var(--grey-2); margin: 0 0 16px;
     }
     .prompts-panel h3 {
       font-family: var(--font-heading); color: var(--teal-3);
@@ -126,11 +133,11 @@
     }
     .prompt-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
     .prompt-bar { width: 3px; min-height: 14px; background: rgba(83,171,181,.25); border-radius: 2px; flex-shrink: 0; margin-top: 2px; }
-    .prompt-item p { font-size: .75rem; color: var(--grey-3); line-height: 1.4; margin: 0; }
+    .prompt-item p { font-size: .78rem; color: var(--grey-3); line-height: 1.45; margin: 0; }
     .begin-btn {
       background: rgba(169,171,171,.1); border: 1px solid rgba(169,171,171,.2);
-      color: #A9ABAB; padding: 5px 18px; border-radius: 50px;
-      font-family: var(--font-accent); font-size: .7rem; cursor: pointer; margin-top: 4px;
+      color: #A9ABAB; padding: 6px 20px; border-radius: 50px;
+      font-family: var(--font-accent); font-size: .72rem; cursor: pointer; margin-top: 6px;
     }
     .begin-btn:hover { background: rgba(169,171,171,.18); }
 
@@ -265,6 +272,8 @@
       </div>
 
       <div class="prompts-panel" id="promptsPanel">
+        <div class="panel-title">Chat with Gracie</div>
+        <p class="panel-subtitle">Faithful support, anytime you need to connect.</p>
         <h3>Need a starting point?</h3>
         <div id="promptsList"></div>
         <button class="begin-btn" onclick="beginChat()">Begin Chat</button>
