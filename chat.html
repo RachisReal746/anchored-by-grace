@@ -2,32 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chat with Gracie | Anchored by Grace</title>
   <meta name="description" content="Chat with Gracie, your 24/7 virtual recovery companion from Anchored by Grace.">
   <link rel="stylesheet" href="style.css">
   <style>
-    /* Hide the shared footer on the chat page */
-    footer { display: none !important; }
-    html, body { height: 100%; margin: 0; overflow: hidden; }
-
-    .chat-page {
-      display: flex; flex-direction: column;
-      height: calc(100vh - 100px); /* viewport minus nav + banner */
-    }
-
-    /* ── Auth panel ── */
-    .auth-wrap {
-      flex: 1; display: flex; align-items: center; justify-content: center;
-      padding: 20px; background: #f9fafb;
-    }
+    /* ── Auth card ── */
     .auth-card {
-      width: 100%; max-width: 380px; background: #fff; border-radius: 12px;
+      max-width: 400px; margin: 0 auto; background: #fff; border-radius: 12px;
       box-shadow: 0 2px 12px rgba(0,0,0,.06); padding: 28px 24px; text-align: center;
     }
     .auth-card h2 {
       font-family: var(--font-heading); color: var(--teal-3);
-      font-size: 1.6rem; margin: 0 0 4px;
+      font-size: 1.5rem; margin: 0 0 4px;
     }
     .auth-card .sub { color: var(--grey-2); font-size: .85rem; margin: 0 0 20px; line-height: 1.4; }
     .auth-card input[type="email"],
@@ -58,8 +45,7 @@
       position: fixed; top: 0; left: 0; right: 0; bottom: 0;
       background: rgba(0,0,0,.45); z-index: 9999;
       display: flex; align-items: center; justify-content: center;
-      padding: 20px; opacity: 0; pointer-events: none;
-      transition: opacity .25s;
+      padding: 20px; opacity: 0; pointer-events: none; transition: opacity .25s;
     }
     .modal-overlay.visible { opacity: 1; pointer-events: all; }
     .modal-box {
@@ -74,8 +60,7 @@
       font-size: 1.3rem; margin: 0 0 14px;
     }
     .modal-box p {
-      font-size: .9rem; color: var(--grey-3); line-height: 1.6; margin: 0 0 22px;
-      text-align: left;
+      font-size: .9rem; color: var(--grey-3); line-height: 1.6; margin: 0 0 22px; text-align: left;
     }
     .modal-btns { display: flex; gap: 10px; }
     .modal-btns button {
@@ -87,53 +72,47 @@
     .modal-btn-no { background: #fff; color: var(--grey-3); border: 1px solid #ddd; }
     .modal-btn-no:hover { background: #f5f5f5; }
 
-    /* ── Chat header ── */
-    .chat-header {
-      background: var(--teal-3); padding: 10px 20px;
-      display: flex; align-items: center; justify-content: space-between;
-      flex-shrink: 0;
+    /* ── Chat widget ── */
+    .chat-widget {
+      max-width: 800px; margin: 0 auto;
+      border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden;
+      background: #f9fafb; display: none;
     }
-    .chat-header h2 {
+    .chat-widget.active { display: block; }
+
+    .chat-widget-header {
+      background: var(--teal-3); padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .chat-widget-header h2 {
       font-family: var(--font-heading); color: #fff;
       font-size: 1.3rem; margin: 0; line-height: 1.2;
     }
-    .chat-header .subtitle {
-      color: rgba(255,255,255,.75); font-size: .68rem; margin-top: 1px;
+    .chat-widget-header .subtitle {
+      color: rgba(255,255,255,.75); font-size: .7rem; margin-top: 1px;
     }
-    .chat-header-btns { display: flex; gap: 6px; }
-    .chat-header button {
+    .chat-widget-header-btns { display: flex; gap: 6px; }
+    .chat-widget-header button {
       background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
       color: #fff; padding: 4px 10px; border-radius: 6px; font-size: .72rem;
       cursor: pointer; font-family: var(--font-body);
     }
-    .chat-header button:hover { background: rgba(255,255,255,.22); }
-
-    /* ── Chat body ── */
-    .chat-body {
-      flex: 1; display: none; flex-direction: column;
-      width: 100%; overflow: hidden; background: #f9fafb;
-    }
-    .chat-body.active { display: flex; }
+    .chat-widget-header button:hover { background: rgba(255,255,255,.22); }
 
     /* ── Prompts ── */
     .prompts-panel {
-      background: #fff; padding: 20px 20px 16px; border-bottom: 1px solid #f0f0f0;
-      flex-shrink: 0;
-    }
-    .prompts-panel .panel-title {
-      font-family: var(--font-heading); color: var(--teal-3);
-      font-size: 1.6rem; margin: 0 0 2px;
-    }
-    .prompts-panel .panel-subtitle {
-      font-size: .78rem; color: var(--grey-2); margin: 0 0 16px;
+      background: #fff; padding: 16px 20px; border-bottom: 1px solid #f0f0f0;
     }
     .prompts-panel h3 {
       font-family: var(--font-heading); color: var(--teal-3);
       font-size: .9rem; margin: 0 0 8px;
     }
     .prompt-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
-    .prompt-bar { width: 3px; min-height: 14px; background: rgba(83,171,181,.25); border-radius: 2px; flex-shrink: 0; margin-top: 2px; }
-    .prompt-item p { font-size: .78rem; color: var(--grey-3); line-height: 1.45; margin: 0; }
+    .prompt-bar {
+      width: 3px; min-height: 14px; background: rgba(83,171,181,.25);
+      border-radius: 2px; flex-shrink: 0; margin-top: 2px;
+    }
+    .prompt-item p { font-size: .8rem; color: var(--grey-3); line-height: 1.45; margin: 0; }
     .begin-btn {
       background: rgba(169,171,171,.1); border: 1px solid rgba(169,171,171,.2);
       color: #A9ABAB; padding: 6px 20px; border-radius: 50px;
@@ -143,7 +122,7 @@
 
     /* ── Messages ── */
     .chat-messages {
-      flex: 1; overflow-y: auto; padding: 14px 20px 8px;
+      height: 400px; overflow-y: auto; padding: 16px 20px;
       display: flex; flex-direction: column; gap: 8px;
     }
     .msg {
@@ -160,6 +139,7 @@
       border: 1px solid #f0f0f0;
     }
     .msg .time { display: block; text-align: right; font-size: .6rem; opacity: .55; margin-top: 3px; }
+
     .typing-indicator {
       background: #fff; align-self: flex-start; border-radius: 16px;
       border-bottom-left-radius: 4px; border: 1px solid #f0f0f0;
@@ -178,14 +158,14 @@
     /* ── Input bar ── */
     .chat-input-bar {
       display: flex; align-items: center; gap: 10px;
-      padding: 8px 20px; border-top: 1px solid #f0f0f0; background: #fff;
-      flex-shrink: 0;
+      padding: 10px 20px; border-top: 1px solid #e5e7eb; background: #fff;
     }
     .chat-input-bar textarea {
-      flex: 1; padding: 10px 16px; background: #f9fafb; border: none;
+      flex: 1; padding: 10px 16px; background: #f9fafb; border: 1px solid #e5e7eb;
       border-radius: 24px; font-size: .85rem; font-family: var(--font-body);
       outline: none; resize: none; line-height: 1.35; max-height: 100px;
     }
+    .chat-input-bar textarea:focus { border-color: var(--teal-1); }
     .send-btn {
       width: 40px; height: 40px; border-radius: 50%;
       background: var(--teal-3); border: none; cursor: pointer;
@@ -194,21 +174,18 @@
     .send-btn:hover { background: #247f8a; }
     .send-btn svg { width: 18px; height: 18px; fill: #fff; }
 
-    /* ── Crisis strip ── */
+    /* ── Crisis strip inside widget ── */
     .crisis-strip {
-      text-align: center; padding: 5px 16px; background: var(--copper-3);
-      font-size: .65rem; color: var(--grey-3); flex-shrink: 0;
+      text-align: center; padding: 8px 16px; background: var(--copper-3);
+      font-size: .7rem; color: var(--grey-3);
     }
     .crisis-strip strong { color: var(--teal-3); }
 
     @media (max-width: 600px) {
-      .chat-page { height: calc(100vh - 80px); }
-      .auth-card { padding: 24px 18px; }
-      .chat-header { padding: 8px 14px; }
-      .chat-messages { padding: 10px 14px 6px; }
-      .chat-input-bar { padding: 6px 14px; }
-      .msg { max-width: 85%; font-size: .82rem; }
-      .modal-box { padding: 24px 18px; }
+      .auth-card { padding: 24px 18px; margin: 0 16px; }
+      .chat-widget { border-radius: 0; border-left: none; border-right: none; }
+      .chat-messages { height: 350px; padding: 12px 14px; }
+      .msg { max-width: 85%; }
     }
   </style>
 </head>
@@ -227,13 +204,18 @@
     </div>
   </div>
 
-  <div class="chat-page">
+  <section class="page-hero">
+    <h1>Chat with Gracie</h1>
+    <p>Faithful support, anytime you need to connect.</p>
+  </section>
+
+  <section class="section section-light" style="padding-top: 40px;">
 
     <!-- Auth: Login / Register -->
-    <div class="auth-wrap" id="authPanel">
+    <div id="authPanel">
       <div class="auth-card">
         <div id="loginForm">
-          <h2>Chat with Gracie</h2>
+          <h2>Sign In</h2>
           <p class="sub">Sign in to start chatting. Your account works across the website and the app.</p>
           <input type="email" id="loginEmail" placeholder="Email address" autocomplete="email">
           <input type="password" id="loginPass" placeholder="Password" autocomplete="current-password">
@@ -258,22 +240,20 @@
       </div>
     </div>
 
-    <!-- Chat interface -->
-    <div class="chat-body" id="chatPanel">
-      <div class="chat-header">
+    <!-- Chat widget -->
+    <div class="chat-widget" id="chatPanel">
+      <div class="chat-widget-header">
         <div>
           <h2>Chat with Gracie</h2>
           <div class="subtitle">Faithful support, anytime you need to connect.</div>
         </div>
-        <div class="chat-header-btns">
+        <div class="chat-widget-header-btns">
           <button onclick="clearChat()">Clear</button>
           <button onclick="doLogout()">Sign out</button>
         </div>
       </div>
 
       <div class="prompts-panel" id="promptsPanel">
-        <div class="panel-title">Chat with Gracie</div>
-        <p class="panel-subtitle">Faithful support, anytime you need to connect.</p>
         <h3>Need a starting point?</h3>
         <div id="promptsList"></div>
         <button class="begin-btn" onclick="beginChat()">Begin Chat</button>
@@ -293,7 +273,7 @@
       </div>
     </div>
 
-  </div>
+  </section>
 
   <script>
   (function() {
@@ -378,7 +358,7 @@
       user = null; sessionId = null; chatStarted = false; userConsented = false;
       localStorage.removeItem('gracie_web_user');
       document.getElementById('chatPanel').classList.remove('active');
-      document.getElementById('authPanel').style.display = 'flex';
+      document.getElementById('authPanel').style.display = 'block';
       document.getElementById('messages').innerHTML = '';
       document.getElementById('loginEmail').value = '';
       document.getElementById('loginPass').value = '';
