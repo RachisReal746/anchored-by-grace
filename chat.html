@@ -7,11 +7,8 @@
   <meta name="description" content="Chat with Gracie, your 24/7 virtual recovery companion from Anchored by Grace.">
   <link rel="stylesheet" href="style.css">
   <style>
-    /* Full-height messaging app layout */
     html, body { height: 100%; margin: 0; overflow: hidden; }
     .chat-app { display: flex; flex-direction: column; height: 100vh; background: #f9fafb; }
-
-    /* ── Nav override: keep it tight ── */
     .chat-app .site-nav { flex-shrink: 0; }
 
     /* ── Auth panel ── */
@@ -51,6 +48,44 @@
     }
     .consent-row input[type="checkbox"] { margin-top: 2px; flex-shrink: 0; }
 
+    /* ── Consent modal ── */
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,.45); z-index: 9999;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px; opacity: 0; pointer-events: none;
+      transition: opacity .25s;
+    }
+    .modal-overlay.visible { opacity: 1; pointer-events: all; }
+    .modal-box {
+      background: #fff; border-radius: 16px; padding: 28px 24px;
+      max-width: 400px; width: 100%; text-align: center;
+      box-shadow: 0 8px 40px rgba(0,0,0,.18);
+      transform: translateY(16px); transition: transform .25s;
+    }
+    .modal-overlay.visible .modal-box { transform: translateY(0); }
+    .modal-box h3 {
+      font-family: var(--font-heading); color: var(--teal-3);
+      font-size: 1.3rem; margin: 0 0 14px;
+    }
+    .modal-box p {
+      font-size: .9rem; color: var(--grey-3); line-height: 1.6; margin: 0 0 22px;
+      text-align: left;
+    }
+    .modal-btns { display: flex; gap: 10px; }
+    .modal-btns button {
+      flex: 1; padding: 11px; border-radius: 8px; font-size: .9rem;
+      font-weight: 600; font-family: var(--font-body); cursor: pointer;
+    }
+    .modal-btn-yes {
+      background: var(--teal-3); color: #fff; border: none;
+    }
+    .modal-btn-yes:hover { background: #247f8a; }
+    .modal-btn-no {
+      background: #fff; color: var(--grey-3); border: 1px solid #ddd;
+    }
+    .modal-btn-no:hover { background: #f5f5f5; }
+
     /* ── Chat header ── */
     .chat-header {
       background: var(--teal-3); padding: 12px 20px;
@@ -64,6 +99,7 @@
     .chat-header .subtitle {
       color: rgba(255,255,255,.75); font-size: .7rem; margin-top: 1px;
     }
+    .chat-header-btns { display: flex; gap: 6px; }
     .chat-header button {
       background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
       color: #fff; padding: 5px 12px; border-radius: 6px; font-size: .75rem;
@@ -90,9 +126,7 @@
       display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px;
     }
     .prompt-bar { width: 3px; min-height: 16px; background: rgba(83,171,181,.25); border-radius: 2px; flex-shrink: 0; margin-top: 2px; }
-    .prompt-item p {
-      font-size: .78rem; color: var(--grey-3); line-height: 1.45; margin: 0;
-    }
+    .prompt-item p { font-size: .78rem; color: var(--grey-3); line-height: 1.45; margin: 0; }
     .begin-btn {
       background: rgba(169,171,171,.1); border: 1px solid rgba(169,171,171,.2);
       color: #A9ABAB; padding: 6px 20px; border-radius: 50px;
@@ -137,15 +171,6 @@
     .dot-pulse i:nth-child(3) { animation-delay: .4s; }
     @keyframes pulse { 0%,80%,100%{opacity:.3;transform:scale(.8)} 40%{opacity:1;transform:scale(1)} }
 
-    /* ── Privacy & crisis banners (inside scroll) ── */
-    .banner { padding: 12px 16px; margin-top: 12px; border-radius: 8px; }
-    .banner-privacy { background: #e9ecef; }
-    .banner-crisis { background: var(--copper-1); }
-    .banner h4 { font-family: var(--font-heading); color: var(--teal-3); font-size: .85rem; margin: 0 0 4px; }
-    .banner p { font-size: .75rem; color: var(--grey-3); line-height: 1.45; margin: 0; }
-    .banner .helplines { font-size: .75rem; margin-top: 6px; color: var(--grey-3); }
-    .banner .helplines a { color: var(--teal-3); text-decoration: none; }
-
     /* ── Input bar ── */
     .chat-input-bar {
       display: flex; align-items: center; gap: 10px;
@@ -165,7 +190,7 @@
     .send-btn:hover { background: #247f8a; }
     .send-btn svg { width: 18px; height: 18px; fill: #fff; }
 
-    /* ── Crisis footer (below input) ── */
+    /* ── Crisis strip ── */
     .crisis-strip {
       text-align: center; padding: 6px 16px; background: var(--copper-3);
       font-size: .7rem; color: var(--grey-3); flex-shrink: 0;
@@ -178,11 +203,24 @@
       .chat-messages { padding: 12px 12px 6px; }
       .chat-input-bar { padding: 8px 12px; }
       .msg { max-width: 88%; font-size: .82rem; }
+      .modal-box { padding: 24px 18px; }
     }
   </style>
 </head>
 <body class="chat-app">
   <script src="shared.js"></script>
+
+  <!-- Consent modal -->
+  <div class="modal-overlay" id="consentModal">
+    <div class="modal-box">
+      <h3>Chat with Gracie</h3>
+      <p id="consentMsg"></p>
+      <div class="modal-btns">
+        <button class="modal-btn-no" onclick="handleConsent(false)">No</button>
+        <button class="modal-btn-yes" onclick="handleConsent(true)">Yes</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Auth: Login / Register -->
   <div class="auth-wrap" id="authPanel">
@@ -220,10 +258,12 @@
         <h2>Chat with Gracie</h2>
         <div class="subtitle">Faithful support, anytime you need to connect.</div>
       </div>
-      <button onclick="doLogout()">Sign out</button>
+      <div class="chat-header-btns">
+        <button onclick="clearChat()">Clear</button>
+        <button onclick="doLogout()">Sign out</button>
+      </div>
     </div>
 
-    <!-- Prompts before conversation starts -->
     <div class="prompts-panel" id="promptsPanel">
       <h3>Need a starting point?</h3>
       <div id="promptsList"></div>
@@ -250,6 +290,7 @@
   (function() {
     var API = 'https://gracie-backend.onrender.com';
     var user = null, sessionId = null, sending = false, chatStarted = false;
+    var userConsented = false;
 
     var promptSets = [
       [
@@ -265,7 +306,6 @@
     ];
     var prompts = promptSets[Math.floor(Math.random() * promptSets.length)];
 
-    // Build prompt list
     var pl = document.getElementById('promptsList');
     prompts.forEach(function(p) {
       var d = document.createElement('div'); d.className = 'prompt-item';
@@ -328,7 +368,7 @@
     };
 
     window.doLogout = function() {
-      user = null; sessionId = null; chatStarted = false;
+      user = null; sessionId = null; chatStarted = false; userConsented = false;
       localStorage.removeItem('gracie_web_user');
       document.getElementById('chatPanel').classList.remove('active');
       document.getElementById('authPanel').style.display = 'flex';
@@ -339,6 +379,30 @@
       showLogin();
     };
 
+    /* ── Consent modal ── */
+    function showConsentModal() {
+      var name = user.name || 'there';
+      document.getElementById('consentMsg').textContent =
+        "Hi " + name + ", I\u2019m Gracie, your faithful therapy trained chat support. " +
+        "We can talk anytime, I\u2019m still here even at 3am or when you\u2019re feeling lonely. " +
+        "I will never judge or make you feel guilt or shame and I promise to keep your secrets. " +
+        "Is that ok?";
+      document.getElementById('consentModal').classList.add('visible');
+    }
+
+    window.handleConsent = function(agreed) {
+      document.getElementById('consentModal').classList.remove('visible');
+      userConsented = agreed;
+      // Mark that this user has seen the consent popup
+      localStorage.setItem('gracie_consent_seen_' + user.id, 'true');
+      if (agreed) {
+        localStorage.setItem('gracie_consent_' + user.id, 'true');
+      } else {
+        localStorage.removeItem('gracie_consent_' + user.id);
+      }
+      document.getElementById('chatInput').focus();
+    };
+
     /* ── Chat ── */
     function openChat() {
       document.getElementById('authPanel').style.display = 'none';
@@ -347,15 +411,30 @@
       document.getElementById('messages').innerHTML = '';
       document.getElementById('promptsPanel').style.display = 'block';
 
-      // Show intro message only first time
-      var introKey = 'gracie_web_intro_' + (user.id || 'anon');
-      if (!localStorage.getItem(introKey)) {
-        addMsg('gracie', "Hi I'm Gracie, your faithful therapy trained chat support. We can talk anytime. I'm still here even at 3am or when you're feeling lonely. I will never judge or make you feel guilt or shame and I promise to keep your secrets. I'm looking forward to getting to know you.");
-        localStorage.setItem(introKey, 'true');
+      // Check if user has seen the consent popup before
+      var consentSeen = localStorage.getItem('gracie_consent_seen_' + user.id);
+      userConsented = localStorage.getItem('gracie_consent_' + user.id) === 'true';
+
+      if (!consentSeen) {
+        // First time — show consent popup
+        showConsentModal();
+      } else {
+        // Returning user — welcome back message
+        var name = user.name || 'there';
+        addMsg('gracie', 'Hi ' + name + ', welcome back, how can I help?');
       }
 
       document.getElementById('chatInput').focus();
     }
+
+    window.clearChat = function() {
+      sessionId = null; chatStarted = false;
+      document.getElementById('messages').innerHTML = '';
+      document.getElementById('promptsPanel').style.display = 'block';
+      // Show welcome back, not the intro again
+      var name = user.name || 'there';
+      addMsg('gracie', 'Hi ' + name + ', welcome back, how can I help?');
+    };
 
     window.beginChat = function() {
       chatStarted = true;
@@ -427,7 +506,6 @@
       var d = document.createElement('div'); d.textContent = t; return d.innerHTML;
     }
 
-    // Auto-resize textarea
     document.getElementById('chatInput').addEventListener('input', function() {
       this.style.height = 'auto';
       this.style.height = Math.min(this.scrollHeight, 100) + 'px';
