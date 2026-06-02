@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', function() {
   </div>
   <nav>
     <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="Anchored by Grace logo" class="nav-logo-img">
       <span class="nav-logo-text">Anchored by Grace</span>
     </a>
     <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
