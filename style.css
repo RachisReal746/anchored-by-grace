@@ -60,6 +60,11 @@ nav {
   flex-shrink: 0;
 }
 
+.nav-logo-img {
+  height: 36px;
+  width: auto;
+}
+
 .nav-logo-text {
   font-family: var(--font-heading);
   font-size: 1.4rem;
