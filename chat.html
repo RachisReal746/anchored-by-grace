@@ -271,28 +271,11 @@
       document.getElementById('authPanel').style.display = 'none';
       document.getElementById('chatPanel').classList.add('active');
       document.getElementById('userInfo').textContent = user.name || user.email || '';
-      loadHistory();
+      // Fresh conversation each time — history is saved in the backend
+      sessionId = null;
+      document.getElementById('messages').innerHTML = '';
+      addMsg('gracie', 'Hey ' + (user.name || 'there') + '! I\'m Gracie. How are you going today?');
       document.getElementById('chatInput').focus();
-    }
-
-    async function loadHistory() {
-      if (!user) return;
-      var msgs = document.getElementById('messages');
-      msgs.innerHTML = '';
-      try {
-        var r = await fetch(API + '/api/chat/history/' + user.id);
-        var d = await r.json();
-        if (d.messages && d.messages.length > 0) {
-          d.messages.slice(-30).forEach(function(m) {
-            addMsg(m.role === 'user' ? 'user' : 'gracie', m.content);
-            if (m.session_id) sessionId = m.session_id;
-          });
-        } else {
-          addMsg('gracie', 'Hey ' + (user.name || 'there') + '! I\'m Gracie. How are you going today?');
-        }
-      } catch(e) {
-        addMsg('gracie', 'Hey! I\'m Gracie. How can I support you today?');
-      }
     }
 
     window.sendMessage = async function() {
