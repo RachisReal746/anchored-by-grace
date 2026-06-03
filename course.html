@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Side Hustle Course | Anchored by Grace</title>
+  <meta name="description" content="Your blog side hustle course — log in to access your modules.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── Auth card ── */
+    .auth-card {
+      max-width: 400px; margin: 0 auto; background: #fff; border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.06); padding: 28px 24px; text-align: center;
+    }
+    .auth-card h2 {
+      font-family: var(--font-heading); color: var(--teal-3);
+      font-size: 1.5rem; margin: 0 0 4px;
+    }
+    .auth-card .sub { color: var(--grey-2); font-size: .85rem; margin: 0 0 20px; line-height: 1.4; }
+    .auth-card input[type="email"],
+    .auth-card input[type="password"],
+    .auth-card input[type="text"] {
+      width: 100%; padding: 10px 14px; border: 1px solid #ddd;
+      border-radius: 8px; font-size: .9rem; font-family: var(--font-body);
+      outline: none; box-sizing: border-box; margin-bottom: 10px;
+    }
+    .auth-card input:focus { border-color: var(--teal-1); }
+    .auth-btn {
+      width: 100%; padding: 11px; background: var(--teal-3); color: #fff;
+      border: none; border-radius: 8px; font-size: .95rem; font-weight: 600;
+      font-family: var(--font-body); cursor: pointer; margin-top: 2px;
+    }
+    .auth-btn:hover { background: #247f8a; }
+    .auth-card .err { color: #d64545; font-size: .8rem; min-height: 18px; margin: 6px 0; }
+    .auth-card .switch { color: var(--grey-2); font-size: .8rem; margin-top: 14px; }
+    .auth-card .switch a { color: var(--teal-3); cursor: pointer; text-decoration: underline; }
+    .consent-row {
+      display: flex; align-items: flex-start; gap: 8px; text-align: left;
+      margin: 2px 0 8px; font-size: .78rem; color: var(--grey-2); line-height: 1.3;
+    }
+    .consent-row input[type="checkbox"] { margin-top: 2px; flex-shrink: 0; }
+
+    /* ── Payment gate ── */
+    .payment-gate {
+      max-width: 480px; margin: 0 auto; text-align: center;
+      background: #fff; border-radius: 16px; padding: 36px 32px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.06);
+    }
+    .payment-gate h2 {
+      font-family: var(--font-heading); color: var(--teal-3);
+      font-size: 1.4rem; margin: 0 0 10px;
+    }
+    .payment-gate p { font-size: .9rem; color: var(--grey-3); line-height: 1.5; margin: 0 0 20px; }
+    .payment-gate .price {
+      font-family: var(--font-accent); font-size: 2.4rem;
+      color: var(--teal-3); font-weight: 700; margin: 0 0 4px;
+    }
+    .payment-gate .price-note { color: var(--grey-2); font-size: .8rem; margin: 0 0 20px; }
+    .pay-btn {
+      display: inline-block; background: var(--teal-3); color: #fff;
+      padding: 14px 48px; border-radius: 8px; font-size: 1.05rem;
+      font-weight: 600; text-decoration: none; font-family: var(--font-body);
+      border: none; cursor: pointer; transition: background .2s;
+    }
+    .pay-btn:hover { background: #247f8a; }
+    .payment-gate .logout-link {
+      display: block; margin-top: 16px; font-size: .8rem;
+      color: var(--grey-2); cursor: pointer; text-decoration: underline;
+    }
+
+    /* ── Course dashboard ── */
+    .course-dash { max-width: 820px; margin: 0 auto; padding: 0 20px; }
+    .course-welcome {
+      margin-bottom: 24px; padding: 20px 24px; background: var(--copper-3);
+      border-radius: 12px; display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .course-welcome p { font-size: .95rem; color: var(--grey-3); margin: 0; }
+    .course-welcome .cw-name { font-weight: 600; color: var(--teal-3); }
+    .course-welcome button {
+      background: none; border: 1px solid var(--grey-1); color: var(--grey-2);
+      padding: 6px 16px; border-radius: 6px; font-size: .78rem;
+      cursor: pointer; font-family: var(--font-body);
+    }
+    .course-welcome button:hover { border-color: var(--teal-3); color: var(--teal-3); }
+
+    .progress-bar-wrap {
+      background: #e8e8e8; border-radius: 20px; height: 10px;
+      margin-bottom: 28px; overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%; background: linear-gradient(90deg, var(--teal-3), var(--teal-1));
+      border-radius: 20px; transition: width .4s;
+    }
+    .progress-label {
+      font-size: .8rem; color: var(--grey-2); margin-bottom: 6px;
+    }
+
+    /* Module cards */
+    .module-card {
+      background: #fff; border-radius: 12px; margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.04); overflow: hidden;
+      border-left: 4px solid var(--teal-2);
+    }
+    .module-card.completed { border-left-color: #5cb85c; }
+    .module-header {
+      padding: 18px 24px; cursor: pointer;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .module-header:hover { background: #faf9f7; }
+    .module-num {
+      display: flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--copper-3); color: var(--teal-3);
+      font-weight: 700; font-size: .85rem; flex-shrink: 0;
+    }
+    .module-card.completed .module-num { background: #5cb85c; color: #fff; }
+    .module-title {
+      flex: 1; font-family: var(--font-heading); font-size: 1.1rem; color: var(--teal-3);
+    }
+    .module-arrow {
+      color: var(--grey-1); font-size: 1.2rem; transition: transform .25s;
+    }
+    .module-card.open .module-arrow { transform: rotate(180deg); }
+    .module-body {
+      display: none; padding: 0 24px 20px; padding-left: 70px;
+    }
+    .module-card.open .module-body { display: block; }
+
+    /* Lessons */
+    .lesson {
+      padding: 14px 0; border-bottom: 1px solid #f0ece8;
+    }
+    .lesson:last-child { border-bottom: none; }
+    .lesson-header {
+      display: flex; align-items: center; gap: 10px; cursor: pointer;
+    }
+    .lesson-check {
+      width: 20px; height: 20px; border: 2px solid var(--grey-1);
+      border-radius: 4px; flex-shrink: 0; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .75rem; color: transparent; transition: all .2s;
+    }
+    .lesson-check.done {
+      background: #5cb85c; border-color: #5cb85c; color: #fff;
+    }
+    .lesson-name {
+      font-size: .92rem; font-weight: 600; color: var(--grey-3); flex: 1;
+    }
+    .lesson-toggle {
+      font-size: .75rem; color: var(--teal-3); cursor: pointer;
+      text-decoration: underline; flex-shrink: 0;
+    }
+    .lesson-content {
+      display: none; margin-top: 12px; padding-left: 30px;
+      font-size: .88rem; line-height: 1.7; color: var(--grey-3);
+    }
+    .lesson.open .lesson-content { display: block; }
+    .lesson-content h4 {
+      font-family: var(--font-body); color: var(--teal-3);
+      font-size: .92rem; margin: 16px 0 6px; font-weight: 600;
+    }
+    .lesson-content h4:first-child { margin-top: 0; }
+    .lesson-content ul { padding-left: 18px; margin: 6px 0 10px; }
+    .lesson-content li { margin-bottom: 4px; }
+    .lesson-content p { margin: 0 0 10px; }
+    .lesson-content .action-box {
+      background: var(--copper-3); border-radius: 8px; padding: 14px 16px;
+      margin: 12px 0; font-size: .85rem;
+    }
+    .lesson-content .action-box strong { color: var(--teal-3); }
+
+    @media (max-width: 600px) {
+      .module-body { padding-left: 24px; }
+      .payment-gate { margin: 0 16px; }
+      .course-welcome { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <script src="shared.js"></script>
+
+  <section class="page-hero">
+    <h1>Blog Side Hustle Course</h1>
+    <p>Your step-by-step guide to building a blog that pays.</p>
+  </section>
+
+  <section class="section section-light" style="padding-top: 40px; padding-bottom: 40px;">
+
+    <!-- Auth panel -->
+    <div id="authPanel">
+      <div class="auth-card">
+        <div id="loginForm">
+          <h2>Sign In</h2>
+          <p class="sub">Sign in to access your course.</p>
+          <input type="email" id="loginEmail" placeholder="Email address" autocomplete="email">
+          <input type="password" id="loginPass" placeholder="Password" autocomplete="current-password">
+          <div class="err" id="loginErr"></div>
+          <button class="auth-btn" onclick="doLogin()">Sign In</button>
+          <p class="switch">Don't have an account? <a onclick="showRegister()">Create one</a></p>
+        </div>
+        <div id="registerForm" style="display:none">
+          <h2>Create Your Account</h2>
+          <p class="sub">Sign up to enrol in the course.</p>
+          <input type="text" id="regName" placeholder="Your first name" autocomplete="given-name">
+          <input type="email" id="regEmail" placeholder="Email address" autocomplete="email">
+          <input type="password" id="regPass" placeholder="Password (8+ characters)" autocomplete="new-password">
+          <label class="consent-row">
+            <input type="checkbox" id="regConsent">
+            <span>I agree to the <a href="privacy.html" target="_blank">Privacy Policy and Terms of Use</a></span>
+          </label>
+          <div class="err" id="regErr"></div>
+          <button class="auth-btn" onclick="doRegister()">Create Account</button>
+          <p class="switch">Already have an account? <a onclick="showLogin()">Sign in</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment gate -->
+    <div id="paymentPanel" style="display:none">
+      <div class="payment-gate">
+        <h2>Unlock the Full Course</h2>
+        <p>One-time payment, lifetime access. No subscriptions, no hidden fees.</p>
+        <p class="price">$49</p>
+        <p class="price-note">One-time payment · Instant access</p>
+        <button class="pay-btn" onclick="handlePayment()">Pay &amp; Enrol</button>
+        <span class="logout-link" onclick="doLogout()">Sign out</span>
+      </div>
+    </div>
+
+    <!-- Course dashboard -->
+    <div id="coursePanel" style="display:none">
+      <div class="course-dash">
+        <div class="course-welcome">
+          <p>Welcome back, <span class="cw-name" id="userName"></span></p>
+          <button onclick="doLogout()">Sign out</button>
+        </div>
+
+        <p class="progress-label"><span id="progressText">0 of 24 lessons complete</span></p>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+        </div>
+
+        <!-- ═══ MODULE 1 ═══ -->
+        <div class="module-card" data-module="1">
+          <div class="module-header" onclick="toggleModule(this)">
+            <div class="module-num">1</div>
+            <div class="module-title">Pick Your Money-Making Niche</div>
+            <div class="module-arrow">▼</div>
+          </div>
+          <div class="module-body">
+
+            <div class="lesson" data-lesson="1-1">
+              <div class="lesson-header">
+                <div class="lesson-check" onclick="toggleLesson(event,this)">✓</div>
+                <div class="lesson-name">Why Your Niche Matters</div>
+                <span class="lesson-toggle" onclick="toggleLessonContent(this)">Read</span>
+              </div>
+              <div class="lesson-content">
+                <p>Your niche is the topic your blog is about. It's the difference between "I write about stuff" and "I help busy mums meal-prep on a budget." The more specific, the better — because specific blogs attract the right readers, and the right readers click, buy, and come back.</p>
+                <h4>What makes a good niche?</h4>
+                <ul>
+                  <li><strong>People are searching for it.</strong> If nobody's googling your topic, nobody's reading your blog.</li>
+                  <li><strong>There are products to promote.</strong> Affiliate marketing needs actual products. Finance, health, tech, parenting, food, DIY — these all have heaps.</li>
+                  <li><strong>You can keep writing about it.</strong> If you'll run out of ideas in a month, it's too narrow.</li>
+                  <li><strong>You know something about it</strong> (or are happy to learn). You don't need to be an expert, but you need to care enough to keep going.</li>
+                </ul>
+                <h4>Profitable niches to consider</h4>
+                <ul>
+                  <li>Personal finance (budgeting, saving, debt payoff)</li>
+                  <li>Health &amp; wellness (fitness, mental health, nutrition)</li>
+                  <li>Parenting &amp; family life</li>
+                  <li>Food &amp; recipes</li>
+                  <li>Technology &amp; gadget reviews</li>
+                  <li>Travel (budget travel, family travel)</li>
+                  <li>Home &amp; DIY</li>
+                  <li>Side hustles &amp; making money online</li>
+                </ul>
+                <div class="action-box">
+                  <strong>Action step:</strong> Write down 3 topics you could genuinely write 50+ posts about. Don't overthink it — go with what you naturally talk about, research, or get asked about by friends.
+                </div>
+              </div>
+            </div>
+
+            <div class="lesson" data-lesson="1-2">
+              <div class="lesson-header">
+                <div class="lesson-check" onclick="toggleLesson(event,this)">✓</div>
+                <div class="lesson-name">How to Check If Your Niche Will Make Money</div>
+                <span class="lesson-toggle" onclick="toggleLessonContent(this)">Read</span>
+              </div>
+              <div class="lesson-content">
+                <p>Before you commit, spend 20 minutes checking the money potential. Here's exactly how:</p>
+                <h4>Step 1: Google it</h4>
+                <p>Search your topic + "best", "review", "how to". If there are ads running on those search results, that means companies are paying to be there — which means there's money in that space.</p>
+                <h4>Step 2: Check affiliate programs</h4>
+                <p>Go to <strong>Amazon Associates</strong>, <strong>ShareASale</strong>, or <strong>Impact</strong> and search for products in your niche. If there are dozens of products paying 5-15% commission, you're in a good spot.</p>
+                <h4>Step 3: Look at existing blogs</h4>
+                <p>Find 3-5 blogs in your niche. Are they running ads? Do they have affiliate links? Are they selling their own products? If yes — the niche makes money. You're not copying them, you're confirming there's demand.</p>
+                <h4>Step 4: Use Google Trends</h4>
+                <p>Go to <strong>trends.google.com</strong> and search your topic. Is interest steady or growing? Avoid topics that are trending down unless you've got a very specific angle.</p>
+                <div class="action-box">
+                  <strong>Action step:</strong> Take your top 2 niche ideas and run them through all 4 steps. Pick the one with the strongest signals.
+                </div>
+              </div>
+            </div>
+
+            <div class="lesson" data-lesson="1-3">
+              <div class="lesson-header">
+                <div class="lesson-check" onclick="toggleLesson(event,this)">✓</div>
+                <div class="lesson-name">Narrowing Down Without Going Too Narrow</div>
+                <span class="lesson-toggle" onclick="toggleLessonContent(this)">Read</span>
+              </div>
+              <div class="lesson-content">
+                <p>"Health" is too broad. "The benefits of drinking lemon water on Tuesdays" is too narrow. You want something in between.</p>
+                <h4>The sweet spot formula</h4>
+                <p><strong>Broad topic + specific audience = your niche.</strong></p>
+                <ul>
+                  <li>Finance → Budgeting for single parents</li>
+                  <li>Fitness → Home workouts for beginners over 40</li>
+                  <li>Food → Quick dinners for families with fussy kids</li>
+                  <li>Tech → Affordable tech for small business owners</li>
+                </ul>
+                <p>You can always expand later. Starting specific helps you rank faster on Google because there's less competition for specific searches.</p>
+                <div class="action-box">
+                  <strong>Action step:</strong> Write your niche as a sentence: "I help [specific audience] with [specific topic]." That's your blog's mission. Everything you write should fit under it.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ═══ MODULE 2 ═══ -->
+        <div class="module-card" data-module="2">
+          <div class="module-header" onclick="toggleModule(this)">
+            <div class="module-num">2</div>
+            <div class="module-title">Set Up Your Blog for Free</div>
+            <div class="module-arrow">▼</div>
+          </div>
+          <div class="module-body">
+
+            <div class="lesson" data-lesson="2-1">
+              <div class="lesson-header">
+                <div class="lesson-check" onclick="toggleLesson(event,this)">✓</div>
+                <div class="lesson-name">Choosing Your Platform</div>
+                <span class="lesson-toggle" onclick="toggleLessonContent(this)">Read</span>
+              </div>
+              <div class="lesson-content">
+                <p>You don't need to spend money to start. Seriously. Here are your best free options:</p>
+                <h4>WordPress.com (Free plan)</h4>
+                <p>The most popular blogging platform in the world. The free plan gives you a yourname.wordpress.com address, basic themes, and enough to get started. Upgrade later when you're making money.</p>
+                <h4>Blogger</h4>
+                <p>Google's free blog platform. Dead simple to set up, integrates easily with AdSense, and it's been around forever. Not as flashy but it works.</p>
+                <h4>Medium</h4>
+                <p>Great for writing and building an audience, but you don't own your site. Use it as an extra channel, not your main blog.</p>
+                <h4>Which one?</h4>
+                <p>Start with <strong>WordPress.com</strong> if you want flexibility to grow. Start with <strong>Blogger</strong> if you want the simplest setup possible. Either way, you can always move later.</p>
+                <div class="action-box">
+                  <strong>Action step:</strong> Pick your platform and create your account. It takes 5 minutes. Don't spend hours comparing — you can always switch. Just start.
+                </div>
+              </div>
+            </div>
+
+            <div class="lesson" data-lesson="2-2">
+              <div class="lesson-header">
+                <div class="lesson-check" onclick="toggleLesson(event,this)">✓</div>
+                <div class="lesson-name">Your Blog Name and Domain</div>
+                <span class="lesson-toggle" onclick="toggleLessonContent(this)">Read</span>
+              </div>
+              <div class="lesson-content">
+                <p>Your blog name doesn't need to be clever. It needs to be clear, easy to spell, and give people a rough idea what you're about.</p>
+                <h4>Tips for picking a name</h4>
+                <ul>
+                  <li>Keep it short — 2-4 words max</li>
+                  <li>Make it easy to spell and say out loud</li>
+                  <li>Avoid hyphens and numbers</li>
+                  <li>Check it's not already taken (Google it and search on social media)</li>
+                </ul>
+                <h4>What about a custom domain?</h4>
+                <p>A custom domain (like yourblog.com instead of yourblog.wordpress.com) costs about $12-15/year. You don't need one to start, but it makes you look more professional. Get one when you're ready — it's a small investment that pays off.</p>
+                <div class="action-box">
+                  <strong>Action step:</strong> Brainstorm 5 blog names. Check if they're available as .com domains at namecheap.com. Pick one and either register it or save it for later.
+                </div>
+              </div>
+            </div>
+
+            <div class="lesson" data-lesson="2-3">
+              <div class="lesson-header">
+                <div class="lesson-check" onclick="toggleLesson(event,this)">✓</div>
+                <div class="lesson-name">Essential Setup Checklist</div>
+                <span class="lesson-toggle" onclick="toggleLessonContent(this)">Read</span>
+              </div>
+              <div class="lesson-content">
+                <p>Once your blog is created, run through this checklist before you publish anything:</p>
+                <ul>
+                  <li><strong>Pick a clean theme.</strong> Simple and readable beats fancy. Most free themes are fine.</li>
+                  <li><strong>Write your About page.</strong> Who are you? Why should someone read your blog? Keep it short and real.</li>
+                  <li><strong>Set up your menu.</strong> Home, About, and your main content categories.</li>
+                  <li><strong>Add a privacy policy.</strong> Required if you'll run ads or affiliates. Free generators exist online.</li>
+                  <li><strong>Create a Contact page.</strong> Even just an email address — brands need a way to reach you.</li>
+                  <li><strong>Connect Google Analytics.</strong> Free. You need to know how many people visit and what they read. Set this up now so you have data from day one.</li>
+                  <li><strong>Submit to Google Search Console.</strong> This tells Google your blog exists. Free, takes 10 minutes.</li>
+                </ul>
+                <div class="action-box">
+                  <strong>Action step:</strong> Work through this checklist. Don't aim for perfection — aim for done. You can tweak everything later.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ═══ MODULE 3 ═══ -->
+        <div class="module-card" data-module="3">
+          <div class="module-header" onclick="toggleModule(this)">
+            <div class="module-num">3</div>
+            <div class="module-title">Write Content That Gets Found</div>
+            <div class="module-arrow">▼</div>
+          </div>
+          <div class="module-body">
+
+            <div class="lesson" data-lesson="3-1">
+              <div class="lesson-header">
+                <div class="lesson-check" onclick="toggleLesson(event,this)">✓</div>
+                <div class="lesson-name">SEO Basics (Without the Jargon)</div>
+                <span class="lesson-toggle" onclick="toggleLessonContent(this)">Read</span>
+              </div>
+              <div class="lesson-content">
+                <p>SEO stands for Search Engine Optimisation. It just means writing stuff Google wants to show people. That's it. No magic involved.</p>
+                <h4>What Google cares about</h4>
+                <ul>
+                  <li><strong>Relevance.</strong> Does your post actually answer what someone searched for?</li>
+                  <li><strong>Quality.</strong> Is it thorough, helpful, and original?</li>
+                  <li><strong>User experience.</strong> Is it easy to read? Does your site load fast?</li>
+                  <li><strong>Backlinks.</strong> Do other sites link to you? (This takes time — don't stress about it early on.)</li>
+                </ul>
+                <h4>The basics you need to nail</h4>
+                <ul>
+                  <li>Use your main keyword in the title, the first paragraph, and a couple of headings</li>
+                  <li>Write a clear meta description (the snippet Google shows under your title)</li>
+                  <li>Use headings (H2, H3) to break up your post — makes it easier to read and helps Google understand your structure</li>
+                  <li>Add alt text to images (describe what the image shows)</li>
+                  <li>Link to other posts on your blog and to useful external resources</li>
+                </ul>
+                <div class="action-box">
+                  <strong>Action step:</strong> Pick one topic you want to write about. Before you write, Google it. Read the top 3 results. Your post needs to be at least as good as those — ideally better or more specific.
+                </div>
+              </div>
+            </div>
+
+            <div class="lesson" data-lesson="3-2">
+              <div class="lesson-header">
+                <div class="lesson-check" onclick="toggleLesson(event,this)">✓</div>
+                <div class="lesson-name">Keyword Research (Free Tools)</div>
+                <span class="lesson-toggle" onclick="toggleLessonContent(this)">Read</span>
+              </div>
+              <div class="lesson-content">
+                <p>Keywords are the words and phrases people type into Google. Your job is to find ones that people are searching for but that don't have too much competition.</p>
+                <h4>Free tools you can use right now</h4>
+                <ul>
+                  <li><strong>Google autocomplete.</strong> Start typing your topic into Google and see what it suggests. Those suggestions are real searches real people make.</li>
+                  <li><strong>"People also ask" box.</strong> Google shows related questions — each one is a potential blog post.</li>
+                  <li><strong>AnswerThePublic.com.</strong> Free tool that shows you every question people ask about your topic.</li>
+                  <li><strong>Ubersuggest.</strong> Neil Patel's free keyword tool. Shows search volume and competition.</li>
+                  <li><strong>Google Keyword Planner.</strong> Built into Google Ads (free to use). Great for seeing how many people search for something.</li>
+                </ul>
+                <h4>What to look for</h4>
+                <p>As a new blog, target <strong>long-tail keywords</strong> — these are longer, more specific phrases. "Best budget laptops for students 2025" is easier to rank for than "best laptops." Aim for keywords with decent search volume (100-1,000 monthly searches) and low to medium competition.</p>
+                <div class="action-box">
+                  <strong>Action step:</strong> Use Google autocomplete and AnswerThePublic to find 10 potential blog post topics. Write them down. These are your first 10 posts.
+                </div>
+              </div>
+            </div>
+
+            <div class="lesson" data-lesson="3-3">
+              <div class="lesson-header">
+                <div class="lesson-check" onclick="toggleLesson(event,this)">✓</div>
+                <div class="lesson-name">Writing Posts That Rank</div>
+                <span class="lesson-toggle" onclick="toggleLessonContent(this)">Read</span>
+              </div>
+              <div class="lesson-content">
+                <p>Here's the formula for a blog post that gets found and read:</p>
+                <h4>The structure</h4>
+                <ul>
+                  <li><strong>Title:</strong> Include your keyword. Make it clear what the reader will get. "How to Start a Budget in 5 Steps" beats "My Thoughts on Money."</li>
+                  <li><strong>Intro (100 words):</strong> Address the reader's problem. Tell them what you'll cover. Get to the point.</li>
+                  <li><strong>Body:</strong> Use H2 and H3 headings. Break everything into sections. Use short paragraphs — 2-3 sentences max. Add bullet points and numbered lists.</li>
+                  <li><strong>Conclusion:</strong> Quick summary + a call to action (read another post, download something, leave a comment).</li>
+                </ul>
+                <h4>How long should a post be?</h4>
+                <p>1,500-2,500 words is the sweet spot for ranking. Longer isn't automatically better — it just needs to be thorough. If you can cover the topic well in 1,200 words, don't pad it.</p>
+                <h4>How often should you post?</h4>
+                <p>Consistency matters more than frequency. One solid post a week beats five rushed ones. Aim for 1-2 posts per week when you're starting out.</p>
+                <div class="action-box">
+                  <strong>Action step:</strong> Write your first blog post using this structure. Pick your easiest topic from the list you made earlier. Don't aim for perfect — aim for published.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ═══ MODULE 4 ═══ -->
+        <div class="module-card" data-module="4">
+          <div class="module-header" onclick="toggleModule(this)">
+            <div class="module-num">4</div>
+            <div class="module-title">Grow Your Audience</div>
+            <div class="module-arrow">▼</div>
+          </div>
+          <div class="module-body">
+
+            <div class="lesson" data-lesson="4-1">
+              <div class="lesson-header">
+                <div class="lesson-check" onclick="toggleLesson(event,this)">✓</div>
+                <div class="lesson-name">Pinterest — Your Secret Weapon</div>
+                <span class="lesson-toggle" onclick="toggleLessonContent(this)">Read</span>
+              </div>
+              <div class="lesson-content">
+                <p>Pinterest isn't a social media platform — it's a search engine with pictures. And it's the single best free traffic source for new bloggers.</p>
+                <h4>Why Pinterest works for bloggers</h4>
+                <ul>
+                  <li>Pins can drive traffic for months or years (unlike social posts that die in hours)</li>
+                  <li>You don't need followers to get seen — the algorithm shows content based on relevance</li>
+                  <li>It's made for clicking through to websites (unlike Instagram where links are buried)</li>
+                </ul>
+                <h4>Getting started</h4>
+                <ul>
+                  <li>Create a free <strong>Pinterest Business account</strong></li>
+                  <li>Create boards for your main topics (5-10 boards is plenty to start)</li>
+                  <li>Design pins using <strong>Canva</strong> (free) — tall images (1000x1500px) with clear text overlay</li>
+                  <li>Pin consistently — 5-10 pins a day (including repins of others' content)</li>
+                  <li>Every pin links back to a blog post</li>
+                </ul>
+                <div class="action-box">
+                  <strong>Action step:</strong> Set up a Pinterest Business account. Create 5 boards based on your blog topics. Design 3 pins for your first blog post using Canva.
+                </div>
+              </div>
+            </div>
+
+            <div class="lesson" data-lesson="4-2">
+              <div class="lesson-header">
+                <div class="lesson-check" onclick="toggleLesson(event,this)">✓</div>
+                <div class="lesson-name">Social Media Without Burning Out</div>
+                <span class="lesson-toggle" onclick="toggleLessonContent(this)">Read</span>
+              </div>
+              <div class="lesson-content">
+                <p>You do not need to be on every platform. Pick one or two and do them properly.</p>
+                <h4>Best platforms for blog traffic</h4>
+                <ul>
+                  <li><strong>Pinterest</strong> — best for traffic (see previous lesson)</li>
+                  <li><strong>Facebook groups</strong> — find groups in your niche and share genuinely helpful content (not just links to your blog)</li>
+                  <li><strong>Instagram</strong> — good for brand building, not great for traffic unless you use Stories with link stickers</li>
+                  <li><strong>TikTok</strong> — short tips/advice videos with "link in bio" can drive surprising traffic</li>
+                </ul>
+                <h4>The 80/20 rule</h4>
+                <p>80% of your social content should be helpful, entertaining, or interesting. 20% can promote your blog posts. Nobody follows someone who only posts links to their own stuff.</p>
+                <h4>Batch your content</h4>
+                <p>Spend 1-2 hours once a week creating all your social posts. Schedule them using free tools like <strong>Buffer</strong> or <strong>Later</strong>. Don't spend every day agonising over what to post.</p>
+                <div class="action-box">
+                  <strong>Action step:</strong> Pick 2 platforms max. Set up your accounts with a consistent profile photo and bio that mentions your blog. Schedule your first week of posts.
+                </div>
+              </div>
+            </div>
+
+            <div class="lesson" data-lesson="4-3">
+              <div class="lesson-header">
+                <div class="lesson-check" onclick="toggleLesson(event,this)">✓</div>
+                <div class="lesson-name">Building an Email List From Day One</div>
+                <span class="lesson-toggle" onclick="toggleLessonContent(this)">Read</span>
+              </div>
+              <div class="lesson-content">
+                <p>Your email list is the only audience you truly own. Social media algorithms change. Google rankings shift. But your email list? That's yours.</p>
+                <h4>How to start for free</h4>
+                <ul>
+                  <li><strong>Mailchimp</strong> — free up to 500 subscribers</li>
+                  <li><strong>MailerLite</strong> — free up to 1,000 subscribers (recommended)</li>
+                  <li><strong>ConvertKit (Kit)</strong> — free up to 1,000 subscribers, built for creators</li>
+                </ul>
+                <h4>What to offer</h4>
+                <p>People won't give you their email for nothing. Create a simple <strong>lead magnet</strong> — a free download they get in exchange for subscribing:</p>
+                <ul>
+                  <li>A checklist related to your niche</li>
+                  <li>A short PDF guide</li>
+                  <li>A template or worksheet</li>
+                  <li>A list of resources or tools</li>
+                </ul>
+                <p>Create it in Canva or Google Docs. Doesn't need to be long — 1-3 pages of genuinely useful content.</p>
+                <h4>Where to put your sign-up form</h4>
+                <ul>
+                  <li>At the end of every blog post</li>
+                  <li>In your sidebar (if your theme has one)</li>
+                  <li>As a pop-up (use sparingly — one per visit max)</li>
+                  <li>On a dedicated "Free Resources" page</li>
+                </ul>
+                <div class="action-box">
+                  <strong>Action step:</strong> Sign up for MailerLite or ConvertKit. Create one simple lead magnet — a checklist or guide related to your niche. Set up a sign-up form and add it to your blog.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ═══ MODULE 5 ═══ -->
+        <div class="module-card" data-module="5">
+          <div class="module-header" onclick="toggleModule(this)">
+            <div class="module-num">5</div>
+            <div class="module-title">Affiliate Marketing</div>
+            <div class="module-arrow">▼</div>
+          </div>
+          <div class="module-body">
+
+            <div class="lesson" data-lesson="5-1">
+              <div class="lesson-header">
+                <div class="lesson-check" onclick="toggleLesson(event,this)">✓</div>
+                <div class="lesson-name">How Affiliate Marketing Works</div>
+                <span class="lesson-toggle" onclick="toggleLessonContent(this)">Read</span>
+              </div>
+              <div class="lesson-content">
+                <p>Affiliate marketing is simple: you recommend a product, someone buys it through your link, you get a commission. That's it.</p>
+                <h4>How it works step by step</h4>
+                <ul>
+                  <li>You sign up for an affiliate program (free)</li>
+                  <li>You get a unique link for each product</li>
+                  <li>You include that link naturally in your blog posts</li>
+                  <li>When a reader clicks your link and buys, you earn a percentage of the sale</li>
+                  <li>The company tracks it all — you just write and share</li>
+                </ul>
+                <h4>What commissions look like</h4>
+                <ul>
+                  <li><strong>Amazon Associates:</strong> 1-10% depending on the category</li>
+                  <li><strong>Digital products/courses:</strong> Often 20-50%</li>
+                  <li><strong>Software/SaaS:</strong> 20-40%, sometimes recurring monthly</li>
+                  <li><strong>Web hosting:</strong> $50-200 per signup</li>
+                </ul>
+                <p>One blog post with the right affiliate links can earn money for years with zero extra effort after you publish it.</p>
+                <div class="action-box">
+                  <strong>Action step:</strong> Make a list of 5-10 products or services you already use that are relevant to your niche. These are your first affiliate products.
+                </div>
+              </div>
+            </div>
+
+            <div class="lesson" data-lesson="5-2">
+              <div class="lesson-header">
+                <div class="lesson-check" onclick="toggleLesson(event,this)">✓</div>
+                <div class="lesson-name">Finding and Joining Affiliate Programs</div>
+                <span class="lesson-toggle" onclick="toggleLessonContent(this)">Read</span>
+              </div>
+              <div class="lesson-content">
+                <h4>Where to find programs</h4>
+                <ul>
+                  <li><strong>Amazon Associates</strong> — easiest to start. Almost every physical product is on Amazon. Low commissions but high conversion because everyone trusts Amazon.</li>
+                  <li><strong>ShareASale</strong> — huge network with thousands of brands across every niche.</li>
+                  <li><strong>Impact</strong> — bigger brands (Canva, Shopify, etc.).</li>
+                  <li><strong>CJ Affiliate</strong> — another large network, good for established brands.</li>
+                  <li><strong>Individual brand programs</strong> — most companies have their own. Google "[brand name] affiliate program" to find them.</li>
+                </ul>
+                <h4>Getting accepted</h4>
+                <p>Some programs accept anyone. Others want to see your blog first. Before you apply:</p>
+                <ul>
+                  <li>Have at least 5-10 published posts</li>
+                  <li>Make sure your About and Contact pages exist</li>
+                  <li>If you get rejected, don't worry — apply again in a month after publishing more content</li>
+                </ul>
+                <div class="action-box">
+                  <strong>Action step:</strong> Sign up for Amazon Associates and one other network (ShareASale is a good second choice). Browse their product lists and save links for products relevant to your niche.
+                </div>
+              </div>
+            </div>
+
+            <div class="lesson" data-lesson="5-3">
+              <div class="lesson-header">
+                <div class="lesson-check" onclick="toggleLesson(event,this)">✓</div>
+                <div class="lesson-name">Writing Affiliate Content That Converts</div>
+                <span class="lesson-toggle" onclick="toggleLessonContent(this)">Read</span>
+              </div>
+              <div class="lesson-content">
+                <p>Nobody clicks affiliate links in random paragraphs. You need the right types of posts.</p>
+                <h4>High-converting post types</h4>
+                <ul>
+                  <li><strong>"Best X for Y" posts:</strong> "Best Budget Blenders for Smoothies" — these rank well and people are ready to buy</li>
+                  <li><strong>Product reviews:</strong> Honest, detailed reviews of products you've actually used</li>
+                  <li><strong>Comparison posts:</strong> "Product A vs Product B" — helps people decide</li>
+                  <li><strong>How-to posts with tools:</strong> "How to Start Meal Prepping" naturally includes links to containers, cookbooks, etc.</li>
+                  <li><strong>Resource pages:</strong> "My Favourite Tools for X" — a curated list with your links</li>
+                </ul>
+                <h4>Rules for affiliate content</h4>
+                <ul>
+                  <li>Only recommend things you'd genuinely tell a friend about</li>
+                  <li>Be honest about pros AND cons — readers trust honest reviews</li>
+                  <li>Don't overload posts with links — 3-5 affiliate links per post is plenty</li>
+                  <li>Always disclose that you use affiliate links (it's the law). A simple line at the top of the post is fine: "This post contains affiliate links — I may earn a small commission at no extra cost to you."</li>
+                </ul>
+                <div class="action-box">
+                  <strong>Action step:</strong> Write a "Best X for Y" post in your niche. Include 3-5 product recommendations with your affiliate links. Add a disclosure statement at the top.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ═══ MODULE 6 ═══ -->
+        <div class="module-card" data-module="6">
+          <div class="module-header" onclick="toggleModule(this)">
+            <div class="module-num">6</div>
+            <div class="module-title">Ad Revenue</div>
+            <div class="module-arrow">▼</div>
+          </div>
+          <div class="module-body">
+
+            <div class="lesson" data-lesson="6-1">
+              <div class="lesson-header">
+                <div class="lesson-check" onclick="toggleLesson(event,this)">✓</div>
+                <div class="lesson-name">Google AdSense — Getting Started</div>
+                <span class="lesson-toggle" onclick="toggleLessonContent(this)">Read</span>
+              </div>
+              <div class="lesson-content">
+                <p>Ads are the most passive income your blog can earn. People visit, ads show, you get paid. You don't need to sell anything.</p>
+                <h4>Google AdSense basics</h4>
+                <ul>
+                  <li>Free to join — apply at <strong>adsense.google.com</strong></li>
+                  <li>Google places ads on your blog automatically</li>
+                  <li>You earn per click (CPC) and per thousand views (RPM)</li>
+                  <li>Typical earnings: $2-10 per 1,000 page views for new blogs</li>
+                </ul>
+                <h4>Getting approved</h4>
+                <p>AdSense is pickier than it used to be. Before applying:</p>
+                <ul>
+                  <li>Have 15-20 published posts minimum</li>
+                  <li>Make sure you have a Privacy Policy, About page, and Contact page</li>
+                  <li>Your content needs to be original and useful</li>
+                  <li>Your site needs to be easy to navigate</li>
+                  <li>Don't apply with a brand new blog — wait at least 1-2 months</li>
+                </ul>
+                <div class="action-box">
+                  <strong>Action step:</strong> If you have 15+ posts published, apply for Google AdSense. If not, keep this as a milestone to work towards.
+                </div>
+              </div>
+            </div>
+
+            <div class="lesson" data-lesson="6-2">
+              <div class="lesson-header">
+                <div class="lesson-check" onclick="toggleLesson(event,this)">✓</div>
+                <div class="lesson-name">Premium Ad Networks</div>
+                <span class="lesson-toggle" onclick="toggleLessonContent(this)">Read</span>
+              </div>
+              <div class="lesson-content">
+                <p>AdSense is the starting point. Once you're getting real traffic, you can switch to networks that pay 2-5x more.</p>
+                <h4>The upgrade path</h4>
+                <ul>
+                  <li><strong>Ezoic</strong> — no minimum traffic requirement. Good first step up from AdSense. Uses AI to optimise ad placement.</li>
+                  <li><strong>Mediavine</strong> — needs 50,000 sessions/month. The sweet spot for most bloggers. Pays significantly more than AdSense.</li>
+                  <li><strong>AdThrive (Raptive)</strong> — needs 100,000 monthly page views. Top-tier payout.</li>
+                </ul>
+                <h4>What to expect</h4>
+                <p>A blog with 50,000 monthly page views on Mediavine might earn $600-1,500/month from ads alone. The same traffic on AdSense might only earn $100-300. That's why upgrading matters.</p>
+                <p>Your RPM (revenue per 1,000 views) depends on your niche. Finance and insurance blogs earn the most because the ads pay more. Lifestyle and food blogs earn less per view but can make it up in volume.</p>
+                <div class="action-box">
+                  <strong>Action step:</strong> Set a traffic milestone: when you hit 50,000 sessions/month, apply for Mediavine. Track your traffic in Google Analytics so you know when you're getting close.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ═══ MODULE 7 ═══ -->
+        <div class="module-card" data-module="7">
+          <div class="module-header" onclick="toggleModule(this)">
+            <div class="module-num">7</div>
+            <div class="module-title">Sell Your Own Digital Products</div>
+            <div class="module-arrow">▼</div>
+          </div>
+          <div class="module-body">
+
+            <div class="lesson" data-lesson="7-1">
+              <div class="lesson-header">
+                <div class="lesson-check" onclick="toggleLesson(event,this)">✓</div>
+                <div class="lesson-name">What to Sell</div>
+                <span class="lesson-toggle" onclick="toggleLessonContent(this)">Read</span>
+              </div>
+              <div class="lesson-content">
+                <p>Digital products are the best thing about blogging. Create once, sell forever. No stock, no shipping, no drama.</p>
+                <h4>Product ideas by effort level</h4>
+                <ul>
+                  <li><strong>Low effort:</strong> Checklists, printable planners, templates (Canva), single worksheets</li>
+                  <li><strong>Medium effort:</strong> Short ebooks (20-40 pages), recipe collections, photo presets, spreadsheet templates</li>
+                  <li><strong>Higher effort:</strong> Full ebooks, mini courses, membership content, comprehensive guides</li>
+                </ul>
+                <h4>Pricing</h4>
+                <ul>
+                  <li>Printables and templates: $3-15</li>
+                  <li>Ebooks and guides: $15-47</li>
+                  <li>Mini courses: $27-97</li>
+                  <li>Comprehensive courses: $97-297</li>
+                </ul>
+                <p>Start small. A $7 printable bundle that sells 10 times a week is $280/month in mostly passive income. That adds up.</p>
+                <h4>Where to sell</h4>
+                <ul>
+                  <li><strong>Gumroad</strong> — free to set up, takes a small percentage per sale</li>
+                  <li><strong>Payhip</strong> — similar to Gumroad, free plan available</li>
+                  <li><strong>Etsy</strong> — for printables and templates (huge built-in audience)</li>
+                  <li><strong>Your own blog</strong> — using WooCommerce, Shopify, or simple payment links</li>
+                </ul>
+                <div class="action-box">
+                  <strong>Action step:</strong> Think about what your audience needs. What question do they keep asking? What problem could you solve with a simple PDF, template, or checklist? Create one product this week.
+                </div>
+              </div>
+            </div>
+
+            <div class="lesson" data-lesson="7-2">
+              <div class="lesson-header">
+                <div class="lesson-check" onclick="toggleLesson(event,this)">✓</div>
+                <div class="lesson-name">Creating and Selling Ebooks</div>
+                <span class="lesson-toggle" onclick="toggleLessonContent(this)">Read</span>
+              </div>
+              <div class="lesson-content">
+                <p>An ebook doesn't need to be 300 pages. A focused, useful 30-page PDF on a specific topic can sell better than a book-length guide nobody finishes.</p>
+                <h4>How to write your first ebook</h4>
+                <ul>
+                  <li><strong>Pick your most popular blog topic</strong> — your analytics will tell you what people care about</li>
+                  <li><strong>Expand on it.</strong> Take a topic that works as a blog post and go deeper. Add more detail, more examples, step-by-step instructions, templates</li>
+                  <li><strong>Write it in Google Docs</strong> — don't overcomplicate the tool</li>
+                  <li><strong>Design it in Canva</strong> — use their free ebook templates. Makes a plain doc look professional in minutes</li>
+                  <li><strong>Export as PDF</strong></li>
+                </ul>
+                <h4>Selling it</h4>
+                <p>Upload to Gumroad or Payhip. Create a landing page on your blog. Mention it in related blog posts. Add it to your email welcome sequence. That's it — it's working for you while you sleep.</p>
+                <div class="action-box">
+                  <strong>Action step:</strong> Outline a 20-30 page ebook based on your best blog content. Write the first 5 pages this week.
+                </div>
+              </div>
+            </div>
+
+            <div class="lesson" data-lesson="7-3">
+              <div class="lesson-header">
+                <div class="lesson-check" onclick="toggleLesson(event,this)">✓</div>
+                <div class="lesson-name">Mini Courses and Coaching</div>
+                <span class="lesson-toggle" onclick="toggleLessonContent(this)">Read</span>
+              </div>
+              <div class="lesson-content">
+                <p>Once you've got some authority in your niche, teaching what you know is one of the highest-earning things you can do.</p>
+                <h4>Mini courses</h4>
+                <ul>
+                  <li>3-8 short video lessons (5-15 minutes each) or written lessons with action steps</li>
+                  <li>Solve one specific problem — "How to Meal Prep for a Week in 2 Hours" not "Everything About Cooking"</li>
+                  <li>Host on <strong>Teachable</strong> (free plan), <strong>Thinkific</strong>, or even a simple Google Classroom</li>
+                  <li>Price at $27-97 for a mini course</li>
+                </ul>
+                <h4>1:1 coaching or consulting</h4>
+                <p>If people are emailing you for advice, that's a signal. You can offer paid calls at $50-200/hour using Calendly for scheduling and Zoom for the call. Start with a small number of slots and see how it goes.</p>
+                <h4>When to start</h4>
+                <p>Don't rush into courses before you have an audience. Get your blog traffic up, build your email list, understand what your readers actually need — then create something you know they'll buy.</p>
+                <div class="action-box">
+                  <strong>Action step:</strong> Write down one thing you could teach in a mini course. Save this idea — you'll come back to it once your blog is established.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ═══ MODULE 8 ═══ -->
+        <div class="module-card" data-module="8">
+          <div class="module-header" onclick="toggleModule(this)">
+            <div class="module-num">8</div>
+            <div class="module-title">Scale and Automate</div>
+            <div class="module-arrow">▼</div>
+          </div>
+          <div class="module-body">
+
+            <div class="lesson" data-lesson="8-1">
+              <div class="lesson-header">
+                <div class="lesson-check" onclick="toggleLesson(event,this)">✓</div>
+                <div class="lesson-name">Multiple Income Streams</div>
+                <span class="lesson-toggle" onclick="toggleLessonContent(this)">Read</span>
+              </div>
+              <div class="lesson-content">
+                <p>The most successful bloggers don't rely on one income source. They stack them.</p>
+                <h4>Your income stack</h4>
+                <ul>
+                  <li><strong>Ads</strong> — passive, grows with traffic</li>
+                  <li><strong>Affiliates</strong> — semi-passive, earns from content you've already written</li>
+                  <li><strong>Digital products</strong> — create once, sell repeatedly</li>
+                  <li><strong>Sponsored posts</strong> — brands pay you to write about their products ($100-$2,000+ per post depending on your traffic)</li>
+                  <li><strong>Email marketing</strong> — promote your own products and affiliates directly to your subscribers</li>
+                  <li><strong>Coaching/services</strong> — highest per-hour rate but takes your time</li>
+                </ul>
+                <h4>When to add each</h4>
+                <p>Don't try to do everything at once. Here's a realistic timeline:</p>
+                <ul>
+                  <li><strong>Month 1-3:</strong> Focus on content and SEO. Join Amazon Associates.</li>
+                  <li><strong>Month 3-6:</strong> Start building your email list. Create your first digital product. Apply for AdSense.</li>
+                  <li><strong>Month 6-12:</strong> Add more affiliate programs. Pitch brands for sponsored posts. Launch a bigger product.</li>
+                  <li><strong>Year 2+:</strong> Apply for premium ad networks. Create a course. Consider coaching.</li>
+                </ul>
+                <div class="action-box">
+                  <strong>Action step:</strong> Map out your income stack. What will you start with? What will you add at 3 months, 6 months, 12 months? Write it down.
+                </div>
+              </div>
+            </div>
+
+            <div class="lesson" data-lesson="8-2">
+              <div class="lesson-header">
+                <div class="lesson-check" onclick="toggleLesson(event,this)">✓</div>
+                <div class="lesson-name">Tools That Save You Time</div>
+                <span class="lesson-toggle" onclick="toggleLessonContent(this)">Read</span>
+              </div>
+              <div class="lesson-content">
+                <p>Time is the biggest challenge for side hustlers. Use these free and cheap tools to work smarter:</p>
+                <h4>Content creation</h4>
+                <ul>
+                  <li><strong>Canva (free)</strong> — graphics, Pinterest pins, social posts, ebook design</li>
+                  <li><strong>Google Docs (free)</strong> — write everything here, it auto-saves</li>
+                  <li><strong>Grammarly (free)</strong> — catch typos and awkward sentences</li>
+                  <li><strong>Unsplash / Pexels (free)</strong> — high-quality stock photos</li>
+                </ul>
+                <h4>Scheduling and automation</h4>
+                <ul>
+                  <li><strong>Buffer (free)</strong> — schedule social posts</li>
+                  <li><strong>Tailwind (free trial)</strong> — schedule Pinterest pins</li>
+                  <li><strong>MailerLite (free)</strong> — email automations and sequences</li>
+                </ul>
+                <h4>Analytics</h4>
+                <ul>
+                  <li><strong>Google Analytics (free)</strong> — track your traffic</li>
+                  <li><strong>Google Search Console (free)</strong> — see what keywords you're ranking for</li>
+                  <li><strong>Ubersuggest (free)</strong> — track keyword positions</li>
+                </ul>
+                <div class="action-box">
+                  <strong>Action step:</strong> Set up the free tools you don't have yet. At minimum: Canva, Google Analytics, Google Search Console, and an email service.
+                </div>
+              </div>
+            </div>
+
+            <div class="lesson" data-lesson="8-3">
+              <div class="lesson-header">
+                <div class="lesson-check" onclick="toggleLesson(event,this)">✓</div>
+                <div class="lesson-name">Your First $1,000 Plan</div>
+                <span class="lesson-toggle" onclick="toggleLessonContent(this)">Read</span>
+              </div>
+              <div class="lesson-content">
+                <p>$1,000/month from a blog is absolutely doable. Here's what it actually looks like:</p>
+                <h4>Scenario A: Ad + Affiliate focused</h4>
+                <ul>
+                  <li>50,000 page views/month on Mediavine = ~$600-800/month in ads</li>
+                  <li>10 affiliate sales/month at $20 average commission = $200/month</li>
+                  <li><strong>Total: ~$800-1,000/month</strong></li>
+                </ul>
+                <h4>Scenario B: Product focused</h4>
+                <ul>
+                  <li>Sell a $27 ebook: 20 sales/month = $540</li>
+                  <li>Sell a $7 printable bundle: 40 sales/month = $280</li>
+                  <li>AdSense: ~$100/month</li>
+                  <li><strong>Total: ~$920/month</strong></li>
+                </ul>
+                <h4>Scenario C: Mixed</h4>
+                <ul>
+                  <li>Ads: $300/month</li>
+                  <li>Affiliates: $200/month</li>
+                  <li>One digital product: $300/month</li>
+                  <li>Two sponsored posts: $200/month</li>
+                  <li><strong>Total: ~$1,000/month</strong></li>
+                </ul>
+                <h4>How long does it take?</h4>
+                <p>Most bloggers who stick with it and follow a plan like this course hit $1,000/month within 12-18 months. Some faster, some slower. The ones who fail are the ones who quit after 3 months because they expected overnight results.</p>
+                <p>Blogging is a slow build that compounds over time. Every post you write keeps working for you. A post you publish today could still be earning money in 3 years.</p>
+                <div class="action-box">
+                  <strong>Action step:</strong> Write down your income goal and your timeline. Pick the scenario that fits you best and reverse-engineer what you need to get there. Then go back to Module 1 and start executing.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div><!-- /course-dash -->
+    </div><!-- /coursePanel -->
+
+  </section>
+
+  <script>
+  (function() {
+    var API = 'https://gracie-backend.onrender.com';
+    var user = null;
+    var TOTAL_LESSONS = 24;
+
+    // ── Auth ──
+    try {
+      var saved = localStorage.getItem('gracie_web_user');
+      if (saved) { user = JSON.parse(saved); checkEnrolment(); }
+    } catch(e) {}
+
+    window.showRegister = function() {
+      document.getElementById('loginForm').style.display = 'none';
+      document.getElementById('registerForm').style.display = 'block';
+    };
+    window.showLogin = function() {
+      document.getElementById('registerForm').style.display = 'none';
+      document.getElementById('loginForm').style.display = 'block';
+    };
+
+    window.doLogin = async function() {
+      var email = document.getElementById('loginEmail').value.trim();
+      var pass = document.getElementById('loginPass').value;
+      var err = document.getElementById('loginErr'); err.textContent = '';
+      if (!email || !pass) { err.textContent = 'Please enter your email and password.'; return; }
+      try {
+        var r = await fetch(API + '/api/auth/login', {
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({email:email, password:pass})
+        });
+        var d = await r.json();
+        if (d.success && d.user) {
+          user = d.user; localStorage.setItem('gracie_web_user', JSON.stringify(user));
+          checkEnrolment();
+        } else { err.textContent = d.error || 'Login failed. Please check your details.'; }
+      } catch(e) { err.textContent = 'Could not connect to the server. Please try again.'; }
+    };
+
+    window.doRegister = async function() {
+      var name = document.getElementById('regName').value.trim();
+      var email = document.getElementById('regEmail').value.trim();
+      var pass = document.getElementById('regPass').value;
+      var consent = document.getElementById('regConsent').checked;
+      var err = document.getElementById('regErr'); err.textContent = '';
+      if (!name || !email || !pass) { err.textContent = 'Please fill in all fields.'; return; }
+      if (pass.length < 8) { err.textContent = 'Password must be at least 8 characters.'; return; }
+      if (!consent) { err.textContent = 'Please agree to the Privacy Policy.'; return; }
+      try {
+        var r = await fetch(API + '/api/auth/register', {
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({name:name, email:email, password:pass, legalConsent:true})
+        });
+        var d = await r.json();
+        if (d.success && d.user) {
+          user = d.user; localStorage.setItem('gracie_web_user', JSON.stringify(user));
+          checkEnrolment();
+        } else { err.textContent = d.error || 'Registration failed. Please try again.'; }
+      } catch(e) { err.textContent = 'Could not connect to the server. Please try again.'; }
+    };
+
+    window.doLogout = function() {
+      user = null;
+      localStorage.removeItem('gracie_web_user');
+      document.getElementById('authPanel').style.display = 'block';
+      document.getElementById('paymentPanel').style.display = 'none';
+      document.getElementById('coursePanel').style.display = 'none';
+      showLogin();
+    };
+
+    function checkEnrolment() {
+      document.getElementById('authPanel').style.display = 'none';
+      // Check if user has enrolled (stored in localStorage for now — will connect to Stripe)
+      var enrolled = localStorage.getItem('course_enrolled_' + user.id);
+      if (enrolled === 'true') {
+        showCourse();
+      } else {
+        document.getElementById('paymentPanel').style.display = 'block';
+      }
+    }
+
+    window.handlePayment = function() {
+      // Stripe Checkout integration goes here.
+      // For now, show a message. Replace with Stripe Payment Link when ready.
+      alert('Payment processing is being set up. Contact rachael@anchoredbygrace.online to enrol manually while we finalise the payment system.');
+    };
+
+    function showCourse() {
+      document.getElementById('paymentPanel').style.display = 'none';
+      document.getElementById('coursePanel').style.display = 'block';
+      document.getElementById('userName').textContent = user.name || 'there';
+      loadProgress();
+    }
+
+    // ── Module toggle ──
+    window.toggleModule = function(header) {
+      var card = header.closest('.module-card');
+      card.classList.toggle('open');
+    };
+
+    // ── Lesson content toggle ──
+    window.toggleLessonContent = function(el) {
+      var lesson = el.closest('.lesson');
+      lesson.classList.toggle('open');
+      el.textContent = lesson.classList.contains('open') ? 'Close' : 'Read';
+    };
+
+    // ── Lesson completion ──
+    window.toggleLesson = function(event, el) {
+      event.stopPropagation();
+      el.classList.toggle('done');
+      saveProgress();
+      updateProgressBar();
+      updateModuleStatus();
+    };
+
+    function saveProgress() {
+      if (!user) return;
+      var completed = [];
+      document.querySelectorAll('.lesson-check.done').forEach(function(el) {
+        completed.push(el.closest('.lesson').dataset.lesson);
+      });
+      localStorage.setItem('course_progress_' + user.id, JSON.stringify(completed));
+    }
+
+    function loadProgress() {
+      if (!user) return;
+      try {
+        var data = localStorage.getItem('course_progress_' + user.id);
+        if (!data) return;
+        var completed = JSON.parse(data);
+        completed.forEach(function(id) {
+          var lesson = document.querySelector('.lesson[data-lesson="' + id + '"]');
+          if (lesson) lesson.querySelector('.lesson-check').classList.add('done');
+        });
+      } catch(e) {}
+      updateProgressBar();
+      updateModuleStatus();
+    }
+
+    function updateProgressBar() {
+      var done = document.querySelectorAll('.lesson-check.done').length;
+      var pct = Math.round((done / TOTAL_LESSONS) * 100);
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('progressText').textContent = done + ' of ' + TOTAL_LESSONS + ' lessons complete';
+    }
+
+    function updateModuleStatus() {
+      document.querySelectorAll('.module-card').forEach(function(card) {
+        var checks = card.querySelectorAll('.lesson-check');
+        var allDone = true;
+        checks.forEach(function(c) { if (!c.classList.contains('done')) allDone = false; });
+        if (allDone && checks.length > 0) {
+          card.classList.add('completed');
+        } else {
+          card.classList.remove('completed');
+        }
+      });
+    }
+
+  })();
+  </script>
+</body>
+</html>
