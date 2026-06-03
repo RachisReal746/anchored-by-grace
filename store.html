@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recommended Resources | Anchored by Grace</title>
+  <meta name="description" content="Recovery books, clothing, curated reads, and resources to support your journey.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .store-section {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .store-section + .store-section {
+      margin-top: 50px;
+      padding-top: 50px;
+      border-top: 2px solid var(--copper-3);
+    }
+    .store-section h2 {
+      font-family: 'Shadows Into Light', cursive;
+      font-size: 1.8rem;
+      color: var(--teal-3);
+      margin-bottom: 8px;
+    }
+    .store-section .section-desc {
+      color: var(--grey-3);
+      margin-bottom: 20px;
+      font-size: 1.05rem;
+    }
+    .store-item {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+      border-left: 4px solid var(--teal-3);
+    }
+    .store-item img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+    .store-item-info h3 {
+      font-family: 'Shadows Into Light', cursive;
+      font-size: 1.3rem;
+      color: var(--teal-3);
+      margin: 0 0 6px;
+    }
+    .store-item-info p {
+      color: var(--grey-3);
+      font-size: 0.95rem;
+      margin: 0 0 10px;
+    }
+    .store-item-info .price {
+      font-weight: 600;
+      color: var(--teal-3);
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+    .store-btn {
+      display: inline-block;
+      background: var(--teal-3);
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .store-btn:hover {
+      background: var(--teal-1);
+    }
+    .coming-soon {
+      display: inline-block;
+      background: var(--copper-3);
+      color: var(--grey-3);
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-style: italic;
+    }
+    @media (max-width: 600px) {
+      .store-item {
+        flex-direction: column;
+      }
+      .store-item img {
+        width: 100%;
+        height: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <script src="shared.js"></script>
+
+  <section class="page-hero">
+    <h1>Recommended Resources</h1>
+  </section>
+
+  <section class="section section-light" style="padding-top: 40px; padding-bottom: 40px;">
+
+    <!-- ═══ Digital Products ═══ -->
+    <div class="store-section">
+      <h2>Digital Products</h2>
+      <p class="section-desc">Recovery guides and study plans you can download and start using straight away.</p>
+
+      <div class="store-item">
+        <div class="store-item-info">
+          <h3>30-Day Recovery Bible Study Plan</h3>
+          <p>A soul-deep, 30-day journey through scripture — written for the real, the raw, and the recovering. Daily readings, reflections, and journalling prompts to build a faith-grounded recovery.</p>
+          <div class="price">Coming soon</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Clothing ═══ -->
+    <div class="store-section">
+      <h2>Clothing</h2>
+      <p class="section-desc">Recovery-inspired clothing and merch.</p>
+      <p class="coming-soon">Coming soon</p>
+    </div>
+
+    <!-- ═══ Recommended Reads ═══ -->
+    <div class="store-section">
+      <h2>Recommended Reads</h2>
+      <p class="section-desc">Books, bibles, and resources that have genuinely helped — hand-picked for recovery and mental health.</p>
+      <p class="coming-soon">Coming soon</p>
+    </div>
+
+  </section>
+
+</body>
+</html>
