@@ -1052,7 +1052,12 @@
 
     function checkEnrolment() {
       document.getElementById('authPanel').style.display = 'none';
-      // Check if user has enrolled (stored in localStorage for now — will connect to Stripe)
+      // Check for Stripe success redirect
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('enrolled') === 'success' && user) {
+        localStorage.setItem('course_enrolled_' + user.id, 'true');
+        window.history.replaceState({}, '', 'course.html');
+      }
       var enrolled = localStorage.getItem('course_enrolled_' + user.id);
       if (enrolled === 'true') {
         showCourse();
@@ -1062,9 +1067,7 @@
     }
 
     window.handlePayment = function() {
-      // Stripe Checkout integration goes here.
-      // For now, show a message. Replace with Stripe Payment Link when ready.
-      alert('Payment processing is being set up. Contact rachael@anchoredbygrace.online to enrol manually while we finalise the payment system.');
+      window.location.href = 'https://buy.stripe.com/00w28q85K3IRdTI6V5cAo00';
     };
 
     function showCourse() {
