@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <li><a href="info-hub.html">Information Hub</a></li>
       <li><a href="chat.html">Chat with Gracie</a></li>
       <li><a href="tools.html">Tools & Worksheets</a></li>
+      <li><a href="training.html">Training</a></li>
       <li><a href="faq.html">FAQ</a></li>
       <li><a href="privacy.html">Privacy</a></li>
     </ul>
@@ -36,6 +37,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <a href="info-hub.html">Info Hub</a>
         <a href="chat.html">Chat with Gracie</a>
         <a href="tools.html">Tools</a>
+        <a href="training.html">Training</a>
         <a href="services.html">Services</a>
         <a href="faq.html">FAQ</a>
         <a href="privacy.html">Privacy</a>
