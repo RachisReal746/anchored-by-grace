@@ -38,7 +38,7 @@ body {
 .banner a { color: var(--copper-1); text-decoration: underline; margin-left: 10px; }
 
 /* NAV */
-nav {
+nav:not(.footer-links) {
   position: sticky;
   top: 0;
   z-index: 100;
